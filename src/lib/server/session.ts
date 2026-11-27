@@ -18,7 +18,7 @@ async function hash(token: string) {
 
 export async function userFromSession(
 	db: DynamicDb,
-	cookies: Cookies,
+	cookies: Pick<Cookies, 'get'>,
 	ownerId?: string
 ): Promise<SessionUser | null> {
 	const token = cookies.get(cookieName);

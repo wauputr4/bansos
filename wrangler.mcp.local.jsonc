@@ -1,0 +1,22 @@
+{
+	"name": "bansos-mcp-local",
+	"main": "src/lib/server/mcp-worker.ts",
+	"compatibility_date": "2026-09-27",
+	"compatibility_flags": ["global_fetch_strictly_public"],
+	"workers_dev": false,
+	"vars": {
+		"BANSOS_ENV": "staging",
+		"MCP_ORIGIN": "http://127.0.0.1:5199",
+		"SITE_ORIGIN": "http://127.0.0.1:5198",
+		"MCP_LOCAL_DEMO": "1"
+	},
+	"kv_namespaces": [{ "binding": "OAUTH_KV", "id": "00000000000000000000000000000001" }],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "bansos-local",
+			"database_id": "00000000-0000-0000-0000-000000000001",
+			"preview_database_id": "DB"
+		}
+	]
+}

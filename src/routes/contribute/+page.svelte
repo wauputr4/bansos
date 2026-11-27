@@ -16,12 +16,13 @@
 		data.demoMode ? '/auth/demo?as=user&next=contribute' : '/auth/github?next=contribute'
 	);
 
-	type TabId = 'form' | 'ai' | 'email' | 'discord' | 'telegram';
+	type TabId = 'form' | 'mcp' | 'ai' | 'email' | 'discord' | 'telegram';
 
 	const contributors: ContributorSummary[] = getContributorStats();
 
 	let tabs = $derived<{ id: TabId; label: string; icon: string; inactive?: boolean }[]>([
 		{ id: 'form', label: $t('contribute.tabs.form'), icon: 'fa-solid fa-pen-to-square' },
+		...(data.mcpUrl ? [{ id: 'mcp' as const, label: 'MCP', icon: 'fa-solid fa-plug' }] : []),
 		{
 			id: 'discord',
 			label: $t('contribute.tabs.discord'),
@@ -171,10 +172,10 @@ Terima kasih,
 		<p class="eyebrow">{$t('contribute.eyebrow')}</p>
 		<h1 class="text-gradient">{$t('contribute.h1')}</h1>
 		<p>
-			{$t('contribute.intro')}
+			{$t(data.mcpUrl ? 'contribute.mcp.intro' : 'contribute.intro')}
 		</p>
 
-		{#if activeTab !== 'form'}
+		{#if activeTab !== 'form' && activeTab !== 'mcp'}
 			<div class="integrity-warning-banner glass-card">
 				<i class="fa-solid fa-shield-halved warning-icon"></i>
 				<div class="banner-content">
@@ -210,7 +211,8 @@ Terima kasih,
 						class:active={activeTab === tab.id}
 						class:muted-tab={tab.inactive}
 						disabled={tab.inactive}
-						title={tab.inactive ? 'Pengajuan sekarang hanya lewat form setelah login' : undefined}
+						aria-pressed={activeTab === tab.id}
+						title={tab.inactive ? $t('contribute.mcp.unavailable') : undefined}
 						onclick={() => {
 							if (!tab.inactive) activeTab = tab.id;
 						}}
@@ -223,8 +225,8 @@ Terima kasih,
 			</div>
 
 			<div class="tab-content">
-				{#if activeTab === 'form'}
-					<div class="form-layout">
+				{#if activeTab === 'form' || activeTab === 'mcp'}
+					<div class="form-layout" hidden={activeTab !== 'form'}>
 						<div class="editor-card">
 							<div class="editor-intro">
 								<span class="editor-eyebrow"
@@ -304,6 +306,48 @@ Terima kasih,
 								>{/if}
 						</aside>
 					</div>
+					{#if activeTab === 'mcp' && data.mcpUrl}
+						{@const endpoint = data.mcpUrl}
+						<div class="tab-panel">
+							<div class="tab-description">
+								<h2>{$t('contribute.mcp.title')}</h2>
+								<p>{$t('contribute.mcp.description')}</p>
+							</div>
+							<div class="command-block-wrapper">
+								<div class="command-head">
+									<span>{$t('contribute.mcp.url')}</span>
+									<button
+										type="button"
+										class="copy-btn"
+										onclick={() => copyToClipboard(endpoint, 'mcp-url')}
+									>
+										<i class="fa-solid fa-copy" aria-hidden="true"></i>
+										{$t(copiedId === 'mcp-url' ? 'contribute.mcp.copied' : 'contribute.mcp.copy')}
+									</button>
+								</div>
+								<pre class="command-block"><code>{endpoint}</code></pre>
+							</div>
+							<ol class="mcp-steps">
+								<li>{$t('contribute.mcp.connect')}</li>
+								<li>{$t(data.demoMode ? 'contribute.mcp.demo' : 'contribute.mcp.authorize')}</li>
+								<li>{$t('contribute.mcp.review')}</li>
+							</ol>
+							<p>{$t('contribute.mcp.status')}</p>
+							{#if !data.viewer}
+								<p>
+									<a href={loginHref}
+										>{$t(data.demoMode ? 'contribute.mcp.demoSignIn' : 'contribute.mcp.signIn')}</a
+									>
+									·
+									<a href="https://github.com/signup" target="_blank" rel="noopener noreferrer"
+										>{$t('contribute.mcp.signUp')}</a
+									>
+								</p>
+							{:else}
+								<p><a href={resolve('/dashboard/')}>{$t('contribute.mcp.dashboard')}</a></p>
+							{/if}
+						</div>
+					{/if}
 				{:else if activeTab === 'ai'}
 					<div class="tab-panel">
 						<div class="tab-description">
@@ -592,6 +636,12 @@ Terima kasih,
 		flex-direction: column;
 		gap: 1.25rem;
 		max-width: 52rem;
+	}
+	.mcp-steps {
+		padding-inline-start: 1.25rem;
+	}
+	.form-layout[hidden] {
+		display: none;
 	}
 
 	.form-layout {

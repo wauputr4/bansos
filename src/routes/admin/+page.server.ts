@@ -65,8 +65,8 @@ export const load: PageServerLoad = async ({ locals, platform, url }) => {
 		moderationComments(db),
 		db
 			.prepare(
-				`SELECT event_key, listing_id, state, attempts, last_error, created_at, 'approved' AS kind FROM notification_outbox WHERE state != 'sent'
- UNION ALL SELECT n.event_key, json_extract(s.payload,'$.id') AS listing_id, n.state, n.attempts, n.last_error, n.created_at, 'review' AS kind
+				`SELECT event_key, listing_id, state, attempts, last_error, next_attempt, created_at, 'approved' AS kind FROM notification_outbox WHERE state != 'sent'
+ UNION ALL SELECT n.event_key, json_extract(s.payload,'$.id') AS listing_id, n.state, n.attempts, n.last_error, n.next_attempt, n.created_at, 'review' AS kind
  FROM admin_notification_outbox n JOIN submissions s ON s.id = n.submission_id
  WHERE n.state NOT IN ('sent','cancelled') ORDER BY created_at LIMIT 100`
 			)
@@ -76,6 +76,7 @@ export const load: PageServerLoad = async ({ locals, platform, url }) => {
 				state: string;
 				attempts: number;
 				last_error: string | null;
+				next_attempt: number;
 				kind: 'approved' | 'review';
 			}>()
 	]);
@@ -103,6 +104,7 @@ export const load: PageServerLoad = async ({ locals, platform, url }) => {
 		})),
 		comments,
 		notifications: notifications.results,
+		notificationsOpen: url.searchParams.get('notifications') === '1',
 		discordEnabled: discordEnabled({ ...platform?.env, ...env }),
 		reviewDiscordEnabled: reviewDiscordEnabled({ ...platform?.env, ...env })
 	};
@@ -124,7 +126,7 @@ export const actions: Actions = {
 			{ ...platform?.env, ...env },
 			kind === 'review'
 		);
-		redirect(303, '/admin/#notifications');
+		redirect(303, '/admin/?notifications=1#notifications');
 	},
 	restoreComment: async ({ locals, platform, request }) => {
 		const actor = signedIn(locals, true);
@@ -339,10 +341,11 @@ export const actions: Actions = {
 			return fail(404, { message: 'Listing tidak aktif. Pulihkan dulu dari arsip.' });
 		if (Number(form.get('version')) !== previous.version)
 			return fail(409, { message: 'Listing berubah. Muat ulang.' });
-		const owner = String(form.get('ownerId') ?? previous.owner_github_id ?? '').trim();
-		const ownerId = owner ? Number(owner) : null;
+		const owner = String(form.get('ownerId') ?? '').trim();
+		const ownerId = owner === 'unlink' ? null : owner ? Number(owner) : previous.owner_github_id;
 		if (
 			ownerId !== null &&
+			ownerId !== previous.owner_github_id &&
 			(!Number.isSafeInteger(ownerId) ||
 				!(await db
 					.prepare('SELECT github_id FROM users WHERE github_id = ? AND banned_at IS NULL')

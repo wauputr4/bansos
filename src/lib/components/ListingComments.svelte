@@ -1,6 +1,8 @@
 <script lang="ts">
 	/* eslint-disable svelte/no-navigation-without-resolve -- Imported provenance URLs are validated absolute GitHub URLs, not internal routes. */
 	import { resolve } from '$app/paths';
+	import CommentAction from './CommentAction.svelte';
+	import CommentAuthor from './CommentAuthor.svelte';
 	import type { ListingComment } from '$lib/server/comments';
 	let {
 		comments,
@@ -15,16 +17,18 @@
 	{#if message}<p role="alert">{message}</p>{/if}
 	{#if viewer && !viewer.banned_at}
 		<form method="POST" action="?/comment">
-			<label for="comment-body">Komentar sebagai @{viewer.login}</label>
 			<textarea
 				id="comment-body"
 				name="body"
 				required
 				maxlength="2000"
-				rows="4"
-				placeholder="Bagikan pengalaman klaim atau laporkan masalah…"
+				rows="1"
+				aria-label={`Tulis komentar sebagai @${viewer.login}`}
+				placeholder="Tulis komentar…"
 			></textarea>
-			<button>Kirim komentar</button>
+			<button type="submit" aria-label="Kirim komentar" title="Kirim komentar">
+				<i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+			</button>
 		</form>
 	{:else if viewer?.banned_at}
 		<p>Akun diblokir dan tidak dapat berkomentar.</p>
@@ -34,9 +38,10 @@
 	{#each comments as comment (`${comment.source}:${comment.id}`)}
 		<article class:reply={!!comment.parent_source_id}>
 			<header>
-				<a href={`https://github.com/${comment.login}`} rel="nofollow">@{comment.login}</a><time
-					>{comment.created_at} UTC</time
-				>
+				<CommentAuthor {comment} />
+				{#if viewer && !viewer.banned_at && (viewer.role === 'admin' || viewer.github_id === comment.github_id)}
+					<CommentAction {comment} />
+				{/if}
 			</header>
 			{#if comment.source === 'github'}
 				<p class="provenance">
@@ -55,19 +60,6 @@
 				</p>
 			{/if}
 			<p class="body">{comment.body}</p>
-			{#if viewer && !viewer.banned_at && (viewer.role === 'admin' || viewer.github_id === comment.github_id)}
-				<form method="POST" action="?/deleteComment">
-					<input type="hidden" name="id" value={comment.id} />
-					<input type="hidden" name="source" value={comment.source} />
-					<button
-						class="danger"
-						onclick={(event) => {
-							if (!confirm('Hapus komentar ini? Admin dapat memulihkannya.'))
-								event.preventDefault();
-						}}>Hapus komentar</button
-					>
-				</form>
-			{/if}
 		</article>
 	{:else}<p>Belum ada komentar.</p>{/each}
 </section>
@@ -79,38 +71,57 @@
 		border-radius: 1rem;
 		background: var(--bg-secondary);
 	}
-	h2,
-	label {
+	h2 {
 		color: var(--text-primary);
 	}
-	p,
-	time {
+	p {
 		color: var(--text-secondary);
 	}
 	form {
 		display: grid;
-		gap: 0.75rem;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: end;
+		gap: 0.5rem;
+		margin-top: 0.85rem;
 	}
 	textarea {
 		width: 100%;
 		box-sizing: border-box;
-		resize: vertical;
+		min-height: 2.75rem;
+		resize: none;
 		background: var(--bg-primary);
 		color: var(--text-primary);
 		border: 1px solid var(--border-color);
 		border-radius: 0.65rem;
-		padding: 0.85rem;
+		padding: 0.6rem 0.85rem;
 		font: inherit;
+		line-height: 1.4;
+	}
+	textarea:focus,
+	textarea:not(:placeholder-shown) {
+		min-height: 6rem;
+		resize: vertical;
 	}
 	button {
-		justify-self: start;
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
 		background: var(--color-accent);
 		border: 0;
 		border-radius: 0.5rem;
-		padding: 0.7rem 1rem;
-		font: inherit;
 		cursor: pointer;
 		color: #06130f;
+	}
+	button:hover {
+		background: color-mix(in srgb, var(--color-accent) 85%, white);
+	}
+	button:active {
+		background: color-mix(in srgb, var(--color-accent) 85%, black);
+	}
+	button:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 2px;
 	}
 	a {
 		color: var(--color-accent);
@@ -122,7 +133,7 @@
 	}
 	header {
 		display: flex;
-		flex-wrap: wrap;
+		align-items: start;
 		justify-content: space-between;
 		gap: 0.5rem;
 	}
@@ -137,10 +148,5 @@
 	}
 	.provenance {
 		font-size: 0.8rem;
-	}
-	.danger {
-		background: transparent;
-		border: 1px solid #ef7777;
-		color: #ef7777;
 	}
 </style>

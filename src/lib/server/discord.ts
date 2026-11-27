@@ -61,29 +61,42 @@ export function reviewDiscordMessage(
 	};
 }
 
+class DiscordDeliveryError extends Error {
+	constructor(readonly code: string) {
+		super(code);
+	}
+}
+
 export async function deliverDiscord(
 	webhook: string,
 	payload: unknown,
 	transport: typeof fetch = fetch,
 	expectedChannelId?: string
 ) {
-	const url = new URL(webhook);
+	let url: URL;
+	try {
+		url = new URL(webhook);
+	} catch {
+		throw new DiscordDeliveryError('invalid_webhook');
+	}
 	if (url.origin !== 'https://discord.com' || !/^\/api\/webhooks\/\d+\/[^/]+$/.test(url.pathname))
-		throw new Error('Webhook Discord tidak valid.');
+		throw new DiscordDeliveryError('invalid_webhook');
+	// Workers rejects redirect: 'error'. Manual mode keeps webhook requests on the original host.
 	if (expectedChannelId) {
 		const metadata = await transport(url, {
-			redirect: 'error',
+			redirect: 'manual',
 			signal: AbortSignal.timeout(10_000)
 		});
-		if (!metadata.ok || (await metadata.json()).channel_id !== expectedChannelId)
-			throw new Error('Kanal webhook Discord tidak sesuai.');
+		if (!metadata.ok) throw new DiscordDeliveryError(`metadata_http_${metadata.status}`);
+		if ((await metadata.json()).channel_id !== expectedChannelId)
+			throw new DiscordDeliveryError('channel_mismatch');
 	}
 	url.searchParams.set('wait', 'true');
 	const response = await transport(url, {
 		method: 'POST',
 		headers: { 'Content-Type': 'application/json' },
 		body: JSON.stringify(payload),
-		redirect: 'error',
+		redirect: 'manual',
 		signal: AbortSignal.timeout(10_000)
 	});
 	return { ok: response.ok, status: response.status };
@@ -158,8 +171,9 @@ export async function dispatchDiscord(
 			}
 			status = `http_${response.status}`;
 		}
-	} catch {
-		/* Do not log webhook URL/token, response bodies, or private payloads. */
+	} catch (error) {
+		if (error instanceof DiscordDeliveryError) status = error.code;
+		else if (error instanceof Error && error.name === 'TimeoutError') status = 'timeout';
 	}
 	await db
 		.prepare(

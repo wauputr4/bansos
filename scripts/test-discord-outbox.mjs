@@ -69,7 +69,7 @@ const original = globalThis.fetch;
 globalThis.fetch = async (url, options) => {
 	calls++;
 	assert.equal(new URL(url).searchParams.get('wait'), 'true');
-	assert.equal(options.redirect, 'error');
+	assert.equal(options.redirect, 'manual');
 	assert.deepEqual(JSON.parse(options.body).allowed_mentions, { parse: [] });
 	return new Response('{}', { status: 200 });
 };
@@ -150,6 +150,7 @@ try {
 		metadataReads = 0;
 	globalThis.fetch = async (url, options) => {
 		assert.ok(new URL(url).pathname.includes('/456/'), 'review never uses public webhook');
+		assert.equal(options.redirect, 'manual');
 		if (!options.method) {
 			metadataReads++;
 			return new Response(JSON.stringify({ channel_id: privateConfig.DISCORD_ADMIN_CHANNEL_ID }));
@@ -164,12 +165,11 @@ try {
 	const write = db
 		.prepare("INSERT INTO submissions(github_id,payload,state) VALUES (2,?,'pending')")
 		.bind(pendingPayload);
-	assert.equal(
+	assert.ok(
 		await mutateReview(db, write, 2, 'submit', 'private-review-test', 'private-review-test', {
 			...privateConfig,
 			BANSOS_ENV: 'staging'
-		}),
-		true
+		})
 	);
 	assert.equal(privatePosts, 0);
 	assert.equal(metadataReads, 0, 'staging makes no metadata/POST call');
@@ -186,12 +186,11 @@ try {
 	const revision = db
 		.prepare('UPDATE submissions SET review_version=review_version+1 WHERE id=?')
 		.bind(queued.submission_id);
-	assert.equal(
+	assert.ok(
 		await mutateReview(db, revision, 2, 'revise', 'private-review-test', 'private-review-test', {
 			...privateConfig,
 			BANSOS_ENV: 'staging'
-		}),
-		true
+		})
 	);
 	const next = sql
 		.prepare('SELECT * FROM admin_notification_outbox WHERE event_key!=?')
@@ -202,10 +201,30 @@ try {
 	};
 	await dispatchDiscord(db, next.event_key, privateConfig, true);
 	assert.equal(
-		sql.prepare('SELECT state FROM admin_notification_outbox WHERE event_key=?').get(next.event_key)
-			.state,
-		'pending'
+		sql
+			.prepare('SELECT last_error FROM admin_notification_outbox WHERE event_key=?')
+			.get(next.event_key).last_error,
+		'channel_mismatch'
 	);
+	let redirectCalls = 0;
+	await assert.rejects(
+		deliverDiscord(
+			privateConfig.DISCORD_ADMIN_WEBHOOK_URL,
+			payload,
+			async (_url, options) => {
+				redirectCalls++;
+				assert.equal(options.redirect, 'manual');
+				assert.equal(options.method, undefined, 'redirected metadata must not lead to a POST');
+				return new Response(null, {
+					status: 302,
+					headers: { Location: 'https://example.com/' }
+				});
+			},
+			privateConfig.DISCORD_ADMIN_CHANNEL_ID
+		),
+		/metadata_http_302/
+	);
+	assert.equal(redirectCalls, 1);
 	sql.exec(
 		"UPDATE submissions SET state='published'; UPDATE admin_notification_outbox SET next_attempt=0"
 	);
