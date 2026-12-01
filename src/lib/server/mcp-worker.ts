@@ -1,5 +1,6 @@
 import {
 	AuthorizationError,
+	authorizationErrorRedirect,
 	type AuthRequest,
 	type OAuthHelpers,
 	OAuthProvider
@@ -150,7 +151,19 @@ async function githubCallback(request: Request, env: Env) {
 		data,
 		headers
 	} = await env.OAUTH_PROVIDER.finishUpstream<{ verifier: string }>(request);
-	const code = new URL(request.url).searchParams.get('code');
+	const params = new URL(request.url).searchParams;
+	const upstreamError = params.get('error');
+	if (upstreamError) {
+		headers.set(
+			'Location',
+			authorizationErrorRedirect(
+				auth,
+				upstreamError === 'access_denied' ? 'access_denied' : 'server_error'
+			)
+		);
+		return new Response(null, { headers, status: 302 });
+	}
+	const code = params.get('code');
 	if (!code || !env.MCP_GITHUB_CLIENT_ID || !env.MCP_GITHUB_CLIENT_SECRET)
 		return html('<p>Login GitHub belum selesai. Mulai ulang koneksi MCP.</p>', headers, 400);
 	const tokenResponse = await fetch('https://github.com/login/oauth/access_token', {

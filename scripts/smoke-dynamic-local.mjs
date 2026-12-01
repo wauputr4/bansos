@@ -182,21 +182,30 @@ assert.match(commentHtml, /<time datetime="[^"]*Z"[^>]*>[^<]+ WIB<\/time>/);
 assert.match(commentHtml, /aria-label="Hapus komentar @demo-contributor"/);
 const commentAdmin = await request('/admin/', { headers: { Cookie: adminCookie } });
 const adminComments = await commentAdmin.text();
-const commentId = adminComments.match(
-	/action="\?\/deleteComment"[^>]*><input type="hidden" name="id" value="(\d+)"/
-);
-assert.ok(commentId, 'admin comment form contains an ID');
-assert.match(adminComments, /aria-label="Hapus komentar @demo-contributor"/);
+const commentCard = (
+	adminComments.match(/<article\b[^>]*class="comment-card[^"]*"[^>]*>[\s\S]*?<\/article>/g) || []
+).find((block) => block.includes(`>${slug}<`) || block.includes(`/list/${slug}`));
+assert.ok(commentCard, 'admin comment card matches this smoke run slug');
+const commentId = commentCard.match(/<input type="hidden" name="id" value="(\d+)"/)?.[1];
+const commentSource = commentCard.match(/<input type="hidden" name="source" value="([^"]+)"/)?.[1];
+assert.ok(commentId && commentSource, 'admin comment form contains ID and source');
+assert.match(commentCard, /aria-label="Hapus komentar @demo-contributor"/);
 const deletedComment = await post('/admin/?/deleteComment', adminCookie, {
-	id: commentId[1],
-	source: 'native'
+	id: commentId,
+	source: commentSource
 });
 assert.equal(deletedComment.status, 303, 'admin hides comment');
 const afterDelete = await request('/admin/', { headers: { Cookie: adminCookie } });
-assert.match(await afterDelete.text(), /aria-label="Pulihkan komentar @demo-contributor"/);
+const deletedCard = (
+	(await afterDelete.text()).match(
+		/<article\b[^>]*class="comment-card[^"]*"[^>]*>[\s\S]*?<\/article>/g
+	) || []
+).find((block) => block.includes(`>${slug}<`) || block.includes(`/list/${slug}`));
+assert.ok(deletedCard, 'deleted comment card remains visible in admin');
+assert.match(deletedCard, /aria-label="Pulihkan komentar @demo-contributor"/);
 const restoredComment = await post('/admin/?/restoreComment', adminCookie, {
-	id: commentId[1],
-	source: 'native'
+	id: commentId,
+	source: commentSource
 });
 assert.equal(restoredComment.status, 303, 'admin restores comment');
 

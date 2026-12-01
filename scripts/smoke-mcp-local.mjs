@@ -91,6 +91,7 @@ await client.connect(
 		requestInit: { headers: { Authorization: `Bearer ${access_token}` } }
 	})
 );
+let submissionId;
 try {
 	const { tools } = await client.listTools();
 	assert.deepEqual(tools.map(({ name }) => name).sort(), [
@@ -115,13 +116,26 @@ try {
 	});
 	assert.equal(invalid.isError, true, 'fixed validity requires a date');
 	assert.equal(invalid.structuredContent?.field, 'validityDate');
+	const commaTag = await client.callTool({
+		name: 'validate_submission',
+		arguments: { ...draft, tags: ['AI, Test'] }
+	});
+	assert.equal(commaTag.isError, true, 'tag with comma is rejected');
+	assert.equal(commaTag.structuredContent?.field, 'tags');
+	const multilineBenefit = await client.callTool({
+		name: 'validate_submission',
+		arguments: { ...draft, benefits: ['Baris 1\nBaris 2'] }
+	});
+	assert.equal(multilineBenefit.isError, true, 'benefit with newline is rejected');
+	assert.equal(multilineBenefit.structuredContent?.field, 'benefits');
 	const [submitted, repeated] = await Promise.all([
 		client.callTool({ name: 'submit_for_review', arguments: draft }),
 		client.callTool({ name: 'submit_for_review', arguments: draft })
 	]);
 	assert.equal(submitted.structuredContent?.status, 'pending');
-	assert.ok(submitted.structuredContent?.submissionId);
-	assert.equal(repeated.structuredContent?.submissionId, submitted.structuredContent?.submissionId);
+	submissionId = submitted.structuredContent?.submissionId;
+	assert.ok(submissionId);
+	assert.equal(repeated.structuredContent?.submissionId, submissionId);
 	const conflict = await client.callTool({
 		name: 'submit_for_review',
 		arguments: { ...draft, title: 'Judul lain' }
@@ -139,15 +153,20 @@ try {
 	);
 	const publicListing = await request(`${site}/list/${draft.id}/`);
 	assert.equal(publicListing.status, 404, 'pending MCP submission stays out of the public catalog');
-	const withdraw = await request(site + '/dashboard/?/withdraw', {
-		method: 'POST',
-		headers: { Origin: site, Cookie: sessionCookie, Accept: 'text/html' },
-		body: new URLSearchParams({ id: String(submitted.structuredContent.submissionId) })
-	});
-	assert.equal(withdraw.status, 303, 'withdraw the local fixture');
 	console.log(
 		'PASS: discovery, consent/denial, MCP validation, pending submission, replay, and admin queue.'
 	);
 } finally {
-	await client.close();
+	try {
+		if (submissionId) {
+			const withdraw = await request(site + '/dashboard/?/withdraw', {
+				method: 'POST',
+				headers: { Origin: site, Cookie: sessionCookie, Accept: 'text/html' },
+				body: new URLSearchParams({ id: String(submissionId) })
+			});
+			assert.equal(withdraw.status, 303, 'withdraw the local fixture');
+		}
+	} finally {
+		await client.close();
+	}
 }

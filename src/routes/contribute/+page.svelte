@@ -211,6 +211,7 @@ Terima kasih,
 						class:active={activeTab === tab.id}
 						class:muted-tab={tab.inactive}
 						disabled={tab.inactive}
+						aria-label={tab.label}
 						aria-pressed={activeTab === tab.id}
 						title={tab.inactive ? $t('contribute.mcp.unavailable') : undefined}
 						onclick={() => {

@@ -46,8 +46,27 @@ export function createContributionMcp(
 		}
 		const form = new FormData();
 		for (const [key, value] of Object.entries(input)) {
-			if (value !== undefined)
-				form.set(key, Array.isArray(value) ? value.join(key === 'tags' ? ',' : '\n') : value);
+			if (value === undefined) continue;
+			if (Array.isArray(value)) {
+				if (key === 'tags' && value.some((item) => item.includes(','))) {
+					return toolResult(
+						{ field: 'tags', message: 'Setiap tag tidak boleh mengandung koma.' },
+						true
+					);
+				}
+				if (key !== 'tags' && value.some((item) => /[\r\n]/.test(item))) {
+					return toolResult(
+						{
+							field: key,
+							message: `${key === 'benefits' ? 'Benefit' : 'Syarat klaim'} tidak boleh mengandung baris baru dalam satu item.`
+						},
+						true
+					);
+				}
+				form.set(key, value.join(key === 'tags' ? ',' : '\n'));
+			} else {
+				form.set(key, value);
+			}
 		}
 		let payload;
 		try {
