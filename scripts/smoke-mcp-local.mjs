@@ -52,6 +52,8 @@ assert.ok(sessionCookie, 'demo mode must provide a session');
 async function consent(decision) {
 	const page = await request(authorize);
 	assert.equal(page.status, 200);
+	assert.equal(page.headers.get('referrer-policy'), 'same-origin');
+	assert.equal(page.headers.get('x-content-type-options'), 'nosniff');
 	const binding = cookies(page);
 	assert.ok(binding.length);
 	const handle = (await page.text()).match(/name="handle" value="([^"]+)"/)?.[1];

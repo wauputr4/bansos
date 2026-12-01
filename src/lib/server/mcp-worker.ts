@@ -32,7 +32,9 @@ function escapeHtml(value: string) {
 function html(content: string, headers = new Headers(), status = 200) {
 	headers.set('Content-Type', 'text/html; charset=utf-8');
 	headers.set('Cache-Control', 'no-store');
-	headers.set('Referrer-Policy', 'no-referrer');
+	headers.set('Referrer-Policy', 'same-origin');
+	headers.set('X-Content-Type-Options', 'nosniff');
+	headers.set('X-Frame-Options', 'DENY');
 	headers.set(
 		'Content-Security-Policy',
 		"default-src 'none'; frame-ancestors 'none'; base-uri 'none'"
