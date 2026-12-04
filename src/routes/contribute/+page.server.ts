@@ -1,10 +1,13 @@
 import { error, fail, redirect } from '@sveltejs/kit';
-import { slugTaken } from '$lib/server/dynamic-catalog';
+import { createSubmission } from '$lib/server/create-submission';
 import { requireDb } from '$lib/server/dynamic-db';
 import { parseSubmission, readSubmissionForm } from '$lib/server/submission';
-import { mutateReview } from '$lib/server/review-notifications';
 import { env } from '$env/dynamic/private';
-import type { Actions } from './$types';
+import type { Actions, PageServerLoad } from './$types';
+
+export const load: PageServerLoad = async ({ parent }) => ({
+	mcpUrl: (await parent()).demoMode ? 'http://127.0.0.1:5199/mcp' : env.BANSOS_MCP_URL || null
+});
 
 export const actions: Actions = {
 	create: async ({ locals, platform, request }) => {
@@ -32,38 +35,15 @@ export const actions: Actions = {
 			];
 			values = Object.fromEntries(fields.map((key) => [key, String(input.get(key) || '')]));
 			const payload = parseSubmission(input);
-			if (await slugTaken(db, payload.id))
-				return fail(400, { message: 'Slug sudah dipakai listing lain.', values });
-			const matching = await db
-				.prepare(
-					"SELECT id FROM submissions WHERE json_extract(payload, '$.id') = ? AND state IN ('pending', 'needs_changes') AND withdrawn_at IS NULL"
-				)
-				.bind(payload.id)
-				.first();
-			if (matching) return fail(400, { message: 'Slug sudah diajukan.', values });
-			const active = await db
-				.prepare(
-					"SELECT COUNT(*) AS total FROM submissions WHERE github_id = ? AND state IN ('pending','needs_changes') AND withdrawn_at IS NULL"
-				)
-				.bind(locals.user.github_id)
-				.first<{ total: number }>();
-			if ((active?.total || 0) >= 3)
+			const result = await createSubmission(db, locals.user.github_id, payload, {
+				...platform?.env,
+				...env
+			});
+			if (!result.ok) {
+				if (result.reason === 'duplicate')
+					return fail(400, { message: 'Slug sudah dipakai atau diajukan.', values });
 				return fail(429, { message: 'Maksimal tiga usulan menunggu review.', values });
-			const created = await mutateReview(
-				db,
-				db
-					.prepare(
-						`INSERT INTO submissions (github_id, payload, state)
-			 SELECT ?, ?, 'pending' WHERE (SELECT COUNT(*) FROM submissions WHERE github_id = ? AND state IN ('pending','needs_changes') AND withdrawn_at IS NULL) < 3`
-					)
-					.bind(locals.user.github_id, JSON.stringify(payload), locals.user.github_id),
-				locals.user.github_id,
-				'submit',
-				payload.id,
-				payload.id,
-				{ ...platform?.env, ...env }
-			);
-			if (!created) return fail(429, { message: 'Maksimal tiga usulan menunggu review.', values });
+			}
 		} catch {
 			return fail(400, {
 				message: 'Periksa isian form, ukuran maksimal 32 KB, dan pastikan slug belum diajukan.',

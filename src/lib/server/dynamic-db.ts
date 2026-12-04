@@ -6,7 +6,7 @@ export interface DbStatement {
 }
 
 export interface DbResult {
-	meta?: { changes?: number };
+	meta?: { changes?: number; last_row_id?: number };
 }
 
 export interface DynamicDb {

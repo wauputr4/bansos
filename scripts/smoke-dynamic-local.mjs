@@ -156,12 +156,58 @@ assert.match(await sitemap.text(), new RegExp(slug));
 const edited = await post('/admin/?/edit', adminCookie, {
 	...payload,
 	originalId: slug,
+	ownerId: '',
 	version: '1',
 	title: 'Simulasi Bansos Diedit'
 });
 assert.equal(edited.status, 303, `edit: ${await edited.text()}`);
 const editedDetail = await request(`/list/${slug}/`);
 assert.match(await editedDetail.text(), /Simulasi Bansos Diedit/);
+
+const ownerPage = await request(`/admin/?item=${slug}`, { headers: { Cookie: adminCookie } });
+assert.match(
+	await ownerPage.text(),
+	/<option value="2" selected[^>]*>@demo-contributor/,
+	'empty owner field preserves the existing owner'
+);
+
+const postedComment = await post(`/list/${slug}/?/comment`, userCookie, {
+	body: 'Komentar uji lokal.'
+});
+assert.equal(postedComment.status, 303, 'contributor posts comment');
+const publicComments = await request(`/list/${slug}/`, { headers: { Cookie: userCookie } });
+const commentHtml = await publicComments.text();
+assert.match(commentHtml, /avatars\.githubusercontent\.com\/u\/2\?s=80/);
+assert.match(commentHtml, /<time datetime="[^"]*Z"[^>]*>[^<]+ WIB<\/time>/);
+assert.match(commentHtml, /aria-label="Hapus komentar @demo-contributor"/);
+const commentAdmin = await request('/admin/', { headers: { Cookie: adminCookie } });
+const adminComments = await commentAdmin.text();
+const commentCard = (
+	adminComments.match(/<article\b[^>]*class="comment-card[^"]*"[^>]*>[\s\S]*?<\/article>/g) || []
+).find((block) => block.includes(`>${slug}<`) || block.includes(`/list/${slug}`));
+assert.ok(commentCard, 'admin comment card matches this smoke run slug');
+const commentId = commentCard.match(/<input type="hidden" name="id" value="(\d+)"/)?.[1];
+const commentSource = commentCard.match(/<input type="hidden" name="source" value="([^"]+)"/)?.[1];
+assert.ok(commentId && commentSource, 'admin comment form contains ID and source');
+assert.match(commentCard, /aria-label="Hapus komentar @demo-contributor"/);
+const deletedComment = await post('/admin/?/deleteComment', adminCookie, {
+	id: commentId,
+	source: commentSource
+});
+assert.equal(deletedComment.status, 303, 'admin hides comment');
+const afterDelete = await request('/admin/', { headers: { Cookie: adminCookie } });
+const deletedCard = (
+	(await afterDelete.text()).match(
+		/<article\b[^>]*class="comment-card[^"]*"[^>]*>[\s\S]*?<\/article>/g
+	) || []
+).find((block) => block.includes(`>${slug}<`) || block.includes(`/list/${slug}`));
+assert.ok(deletedCard, 'deleted comment card remains visible in admin');
+assert.match(deletedCard, /aria-label="Pulihkan komentar @demo-contributor"/);
+const restoredComment = await post('/admin/?/restoreComment', adminCookie, {
+	id: commentId,
+	source: commentSource
+});
+assert.equal(restoredComment.status, 303, 'admin restores comment');
 
 const banned = await post('/admin/?/user', adminCookie, { githubId: '2', action: 'ban' });
 assert.equal(banned.status, 303);
@@ -171,6 +217,16 @@ const unbanned = await post('/admin/?/user', adminCookie, { githubId: '2', actio
 assert.equal(unbanned.status, 303);
 const restoredDashboard = await request('/dashboard/', { headers: { Cookie: userCookie } });
 assert.equal(restoredDashboard.status, 200, 'unbanned user restored');
+
+const unlinked = await post('/admin/?/edit', adminCookie, {
+	...payload,
+	originalId: slug,
+	version: '2',
+	ownerId: 'unlink'
+});
+assert.equal(unlinked.status, 303, 'admin explicitly unlinks owner');
+const unownedPage = await request(`/admin/?item=${slug}`, { headers: { Cookie: adminCookie } });
+assert.match(await unownedPage.text(), /<option value="" selected[^>]*>Belum ditautkan/);
 
 const archived = await post('/admin/?/archive', adminCookie, { id: slug });
 assert.equal(archived.status, 303, `archive: ${await archived.text()}`);
@@ -183,5 +239,5 @@ const signedOutDashboard = await request('/dashboard/', { headers: { Cookie: use
 assert.equal(signedOutDashboard.status, 303, 'signed-out dashboard requires login');
 
 console.log(
-	'PASS: guest gate, disabled channels, demo login, form limit, duplicate slug, submit, request/revise, admin edit/approve, stale actions, catalog/provider/sitemap, published edit, ban/unban, archive, logout.'
+	'PASS: guest gate, contribution, review, runtime publication, owner preservation and unlink, comment identity and moderation, ban/unban, archive, logout.'
 );

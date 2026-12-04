@@ -9,12 +9,8 @@
 	import ListingComments from '$lib/components/ListingComments.svelte';
 	import { t } from '$lib/i18n';
 	import {
-		getCommitContributorsForItem,
 		getContributorBySlug,
-		getContributorInitials,
-		getContributorProfileSlugForGitLogin,
 		getItemSource,
-		getLatestCommitForItem,
 		getProviderBySlug,
 		slugifyProvider
 	} from '$lib/data/bansos';
@@ -85,13 +81,6 @@
 			return source;
 		}
 	});
-	const commitContributors = $derived(item ? getCommitContributorsForItem(item.id) : []);
-	const latestCommit = $derived(item ? getLatestCommitForItem(item.id) : undefined);
-	const markdownSourceUrl = $derived(
-		item
-			? `https://github.com/wauputr4/bansos/blob/${latestCommit?.hash || 'main'}/src/lib/data/bansos/${item.id}/README.md`
-			: ''
-	);
 	const originalContributor = $derived(
 		item?.contributorSlug ? getContributorBySlug(item.contributorSlug) : undefined
 	);
@@ -409,6 +398,23 @@
 										{ day: 'numeric', month: 'long', year: 'numeric' }
 									)}</span
 								>
+								{#if item.contributorSlug && originalContributor}
+									<span aria-hidden="true">·</span>
+									<span>
+										{detailT('contributedBy')}
+										<a href={resolve('/[slug]', { slug: item.contributorSlug })}
+											>{originalContributor.displayName}</a
+										>
+									</span>
+								{:else if item.contributor}
+									<span aria-hidden="true">·</span>
+									<span>
+										{detailT('contributedBy')}
+										<a href={item.contributor.url} target="_blank" rel="noopener noreferrer"
+											>{item.contributor.name}</a
+										>
+									</span>
+								{/if}
 							</p>
 						</div>
 					</header>
@@ -543,107 +549,18 @@
 
 			<!-- Right Column: Sidebar (Meta & Recommendations) -->
 			<aside class="detail-sidebar-col">
-				{#if source || item.contributorSlug || item.contributor || commitContributors.length > 0}
+				{#if source}
 					<div class="detail-sidebar-meta">
-						{#if source}
-							<div class="meta-card">
-								<span class="meta-label"
-									><i class="fa-solid fa-link"></i> {detailT('officialSource')}</span
-								>
-								{#if sourceIsUrl}
-									<a href={source} target="_blank" rel="noopener noreferrer">{displaySource}</a>
-								{:else}
-									<strong>{source}</strong>
-								{/if}
-							</div>
-						{/if}
-						{#if item.contributorSlug || item.contributor || commitContributors.length > 0}
-							<div class="meta-card">
-								<span class="meta-label"
-									><i class="fa-solid fa-code-branch"></i> {detailT('projectContributor')}</span
-								>
-								{#if item.contributorSlug && originalContributor}
-									<div class="original-contributor">
-										<span>{detailT('contributedBy')}</span>
-										<a
-											href={resolve('/[slug]', { slug: item.contributorSlug })}
-											class="submitted-person"
-										>
-											{#if originalContributor.avatar}
-												<img
-													src={originalContributor.avatar}
-													alt={originalContributor.displayName}
-													loading="lazy"
-												/>
-											{:else}
-												<span class="submitted-initial" aria-hidden="true">
-													{getContributorInitials(originalContributor.displayName)}
-												</span>
-											{/if}
-											<strong>{originalContributor.displayName}</strong>
-										</a>
-									</div>
-								{:else if item.contributor}
-									<div class="original-contributor">
-										<span>{detailT('contributedBy')}</span>
-										<a
-											href={item.contributor.url}
-											target="_blank"
-											rel="noopener noreferrer"
-											class="submitted-person"><strong>{item.contributor.name}</strong></a
-										>
-									</div>
-								{/if}
-								{#if commitContributors.length > 0}
-									<div
-										style="margin-bottom: 0.35rem; font-size: 0.85rem; color: var(--text-secondary);"
-									>
-										{detailT('editedBy')}
-									</div>
-									<div class="commit-list">
-										{#each commitContributors as contributor (contributor.login)}
-											{@const profileSlug = getContributorProfileSlugForGitLogin(contributor.login)}
-											{@const contributorHref = profileSlug
-												? resolve('/[slug]', { slug: profileSlug })
-												: contributor.commitUrl}
-											<a
-												href={contributorHref}
-												target={profileSlug ? undefined : '_blank'}
-												rel={profileSlug ? undefined : 'noopener noreferrer'}
-												class="commit-person"
-												title={detailT('commitBy', { login: contributor.login })}
-											>
-												<img src={contributor.avatarUrl} alt={contributor.login} loading="lazy" />
-												<span>@{contributor.login}</span>
-											</a>
-										{/each}
-									</div>
-								{/if}
-								{#if latestCommit}
-									<div class="latest-commit">
-										<span>{detailT('latestCommit')}</span>
-										<a href={latestCommit.url} target="_blank" rel="noopener noreferrer">
-											<i class="fa-solid fa-code-commit" aria-hidden="true"></i>
-											{latestCommit.hash.slice(0, 7)}
-										</a>
-										<time datetime={latestCommit.date}>
-											{new Intl.DateTimeFormat(currentDateLocale, {
-												dateStyle: 'medium'
-											}).format(new Date(latestCommit.date))}
-										</time>
-									</div>
-								{/if}
-								{#if data.isLegacy}<a
-										href={markdownSourceUrl}
-										target="_blank"
-										rel="noopener noreferrer"
-										class="markdown-source-link"
-									>
-										<i class="fa-solid fa-file-code" aria-hidden="true"></i>
-										{detailT('viewMarkdownSource')}
-									</a>{/if}
-							</div>
-						{/if}
+						<div class="meta-card">
+							<span class="meta-label"
+								><i class="fa-solid fa-link"></i> {detailT('officialSource')}</span
+							>
+							{#if sourceIsUrl}
+								<a href={source} target="_blank" rel="noopener noreferrer">{displaySource}</a>
+							{:else}
+								<strong>{source}</strong>
+							{/if}
+						</div>
 					</div>
 				{/if}
 
@@ -893,123 +810,6 @@
 		font-size: 0.86rem;
 		font-weight: 750;
 		overflow-wrap: anywhere;
-	}
-
-	.commit-list {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.55rem;
-	}
-
-	.original-contributor {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 0.4rem;
-		margin-bottom: 0.75rem;
-		font-size: 0.85rem;
-		color: var(--text-secondary);
-	}
-
-	.submitted-person {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.45rem;
-		border: 1px solid var(--border-color);
-		border-radius: 999px;
-		background: var(--bg-secondary);
-		padding: 0.25rem 0.6rem 0.25rem 0.25rem;
-	}
-
-	.submitted-person img,
-	.submitted-initial {
-		width: 1.65rem;
-		height: 1.65rem;
-		border-radius: 999px;
-	}
-
-	.submitted-person img {
-		display: block;
-		object-fit: cover;
-	}
-
-	.submitted-initial {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		background: linear-gradient(135deg, var(--color-primary, #6366f1), #a855f7);
-		color: white;
-		font-size: 0.62rem;
-		font-weight: 800;
-	}
-
-	.submitted-person strong {
-		color: var(--color-accent);
-		font-size: 0.82rem;
-	}
-
-	.commit-person {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.45rem;
-		border: 1px solid var(--border-color);
-		border-radius: 999px;
-		background: var(--bg-secondary);
-		padding: 0.25rem 0.55rem 0.25rem 0.25rem;
-	}
-
-	.commit-person img {
-		width: 1.5rem;
-		height: 1.5rem;
-		border-radius: 999px;
-		display: block;
-	}
-
-	.commit-person span {
-		display: inline-block;
-		transform: translateY(-1.5px);
-	}
-
-	.latest-commit {
-		display: flex;
-		align-items: center;
-		flex-wrap: wrap;
-		gap: 0.35rem;
-		margin-top: 0.75rem;
-		padding-top: 0.75rem;
-		border-top: 1px solid var(--border-color);
-		font-size: 0.75rem;
-		color: var(--text-muted);
-	}
-
-	.latest-commit a {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.25rem;
-		color: var(--color-accent);
-		font-family: monospace;
-	}
-
-	.meta-card .markdown-source-link {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		gap: 0.45rem;
-		margin-top: 0.35rem;
-		border: 1px solid var(--border-color);
-		border-radius: 0.65rem;
-		background: var(--bg-secondary);
-		color: var(--text-primary);
-		min-height: 2.75rem;
-		padding: 0.6rem 0.75rem;
-		font-family: inherit;
-		font-size: 0.78rem;
-		font-weight: 750;
-	}
-
-	.meta-card .markdown-source-link:hover {
-		border-color: var(--color-accent);
-		color: var(--color-accent);
 	}
 
 	.section-block {

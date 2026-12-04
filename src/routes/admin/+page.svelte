@@ -1,8 +1,26 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import CommentAction from '$lib/components/CommentAction.svelte';
+	import CommentAuthor from '$lib/components/CommentAuthor.svelte';
 	import SubmissionFields from '$lib/components/SubmissionFields.svelte';
 	let { data, form } = $props();
 	let catalogQuery = $state('');
+	let notificationPanel: HTMLDetailsElement;
+	const pendingReviewCount = $derived(
+		data.pending.filter((entry) => entry.state === 'pending').length
+	);
+	const notificationTime = new Intl.DateTimeFormat('id-ID', {
+		timeZone: 'Asia/Jakarta',
+		dateStyle: 'medium',
+		timeStyle: 'short'
+	});
+	const deliveryErrors: Record<string, string> = {
+		transport_error: 'Pengiriman gagal',
+		timeout: 'Waktu tunggu Discord habis',
+		channel_mismatch: 'Kanal Discord tidak cocok',
+		invalid_webhook: 'Webhook tidak valid',
+		listing_not_public: 'Listing tidak tampil di publik'
+	};
 	const catalogMatches = $derived(
 		data.catalog.filter((item) =>
 			`${item.title} ${item.id}`.toLowerCase().includes(catalogQuery.toLowerCase())
@@ -28,8 +46,20 @@
 		<a class="back-link" href={resolve('/dashboard/')}>← Dashboard kontributor</a>
 	</header>
 	{#if form?.message}<p class="notice" role="alert">{form.message}</p>{/if}
-	<section id="notifications" class="review-section">
-		<h2>Notifikasi Discord</h2>
+	<nav class="admin-nav" aria-label="Bagian moderasi">
+		<a href="#submissions">Usulan</a>
+		<a href="#catalog">Katalog</a>
+		<a href="#accounts">Akun</a>
+		<a href="#comments">Komentar</a>
+		<a href="#notifications" onclick={() => (notificationPanel.open = true)}>Discord</a>
+	</nav>
+	<details
+		id="notifications"
+		class="notification-panel"
+		bind:this={notificationPanel}
+		open={data.notificationsOpen}
+	>
+		<summary>Notifikasi Discord ({data.notifications.length} belum terkirim)</summary>
 		<p>
 			Pengumuman approved: {data.discordEnabled ? 'aktif' : 'dimatikan'}. Notifikasi admin privat: {data.reviewDiscordEnabled
 				? 'aktif'
@@ -37,14 +67,26 @@
 		</p>
 		{#each data.notifications as notification (`${notification.kind}:${notification.event_key}`)}
 			<form method="POST" action="?/retryNotification" class="user-row">
-				<span
-					>{notification.kind === 'review' ? 'Usulan privat' : 'Listing approved'} · {notification.listing_id}
-					· {notification.state} · {notification.attempts} percobaan {notification.last_error ||
-						''}</span
-				>
+				<div class="user-name">
+					<strong>{notification.listing_id}</strong>
+					<small>
+						{notification.kind === 'review' ? 'Usulan privat' : 'Pengumuman publik'}
+						· {notification.state === 'sending' ? 'Sedang mengirim' : 'Menunggu pengiriman'}
+						· {notification.attempts} percobaan
+					</small>
+					{#if notification.last_error}
+						<small>{deliveryErrors[notification.last_error] ?? notification.last_error}</small>
+					{/if}
+					{#if notification.next_attempt}
+						<small
+							>Bisa dicoba sejak {notificationTime.format(notification.next_attempt * 1000)} WIB</small
+						>
+					{/if}
+				</div>
 				<input type="hidden" name="key" value={notification.event_key} />
 				<input type="hidden" name="kind" value={notification.kind} />
 				<button
+					class="user-action"
 					type="submit"
 					disabled={!(notification.kind === 'review'
 						? data.reviewDiscordEnabled
@@ -52,11 +94,11 @@
 				>
 			</form>
 		{/each}
-	</section>
+	</details>
 	<div class="summary-grid">
 		<div>
 			<span class="metric-icon"><i class="fa-regular fa-clock"></i></span><strong
-				>{data.pending.length}</strong
+				>{pendingReviewCount}</strong
 			><span>Perlu ditinjau</span>
 		</div>
 		<div>
@@ -71,13 +113,16 @@
 		</div>
 	</div>
 	<div class="admin-grid">
-		<section class="review-section">
+		<section id="submissions" class="review-section">
 			<div class="section-heading">
 				<div>
 					<p class="eyebrow">ANTREAN</p>
 					<h2>Review usulan</h2>
 				</div>
-				<span class="count">{data.pending.length} item</span>
+				<span class="count"
+					>{pendingReviewCount} menunggu keputusan · {data.pending.length - pendingReviewCount} menunggu
+					revisi</span
+				>
 			</div>
 			{#if !data.pending.length}<div class="empty-state">
 					<i class="fa-solid fa-circle-check"></i>
@@ -151,14 +196,15 @@
 				{/each}
 			</div>
 		</section>
-		<aside class="side-section">
+		<aside id="accounts" class="side-section">
 			<div class="section-heading">
 				<div>
 					<p class="eyebrow">KOMUNITAS</p>
 					<h2>Akun terbaru</h2>
 				</div>
 			</div>
-			<div class="user-list">
+			<details class="user-list">
+				<summary>Tampilkan {data.users.length} akun</summary>
 				{#each data.users as user (user.github_id)}<div class="user-row">
 						<span class="user-avatar">{user.login.slice(0, 1).toUpperCase()}</span><span
 							class="user-name"
@@ -169,7 +215,14 @@
 										? 'Diblokir'
 										: 'Kontributor'}</small
 							></span
-						>{#if user.role !== 'admin'}<form method="POST" action="?/user">
+						>{#if user.role !== 'admin'}<form
+								method="POST"
+								action="?/user"
+								onsubmit={(event) => {
+									if (!user.banned_at && !confirm(`Blokir akun @${user.login}?`))
+										event.preventDefault();
+								}}
+							>
 								<input type="hidden" name="githubId" value={user.github_id} /><button
 									name="action"
 									value={user.banned_at ? 'unban' : 'ban'}
@@ -177,14 +230,14 @@
 								>
 							</form>{/if}
 					</div>{/each}
-			</div>
+			</details>
 			<div class="policy-note">
 				<i class="fa-solid fa-shield-halved"></i>
 				<p>Featured tetap keputusan admin. Periksa kebijakan donasi sebelum mengaktifkannya.</p>
 			</div>
 		</aside>
 	</div>
-	<section class="catalog-section">
+	<section id="catalog" class="catalog-section">
 		<div class="section-heading">
 			<div>
 				<p class="eyebrow">KATALOG</p>
@@ -201,7 +254,7 @@
 				id="catalog-select"
 				onchange={(event) => {
 					if (event.currentTarget.value)
-						location.href = `/admin/?item=${encodeURIComponent(event.currentTarget.value)}#catalog`;
+						location.href = `/admin/?item=${encodeURIComponent(event.currentTarget.value)}#catalog-editor`;
 				}}
 				><option value="">Pilih listing…</option>{#each catalogMatches as item (item.id)}<option
 						value={item.id}
@@ -209,7 +262,14 @@
 					>{/each}</select
 			>
 		</div>
-		{#if data.selected}<div class="catalog-editor" id="catalog">
+		{#if catalogQuery.trim()}
+			<p role="status">
+				{catalogMatches.length
+					? `${catalogMatches.length} listing ditemukan.`
+					: 'Tidak ada listing yang cocok.'}
+			</p>
+		{/if}
+		{#if data.selected}<div class="catalog-editor" id="catalog-editor">
 				<div class="catalog-editor-head">
 					<span class="eyebrow">SEDANG DIEDIT</span>
 					<h3>{data.selected.title}</h3>
@@ -222,14 +282,22 @@
 				<form method="POST" action="?/edit">
 					<input type="hidden" name="version" value={data.selectedVersion} />
 					<label for="owner-id">Pemilik listing (ID GitHub yang sudah login)</label>
-					<select id="owner-id" name="ownerId"
-						><option value="">Belum ditautkan</option
-						>{#each data.users as user (user.github_id)}<option
+					<select id="owner-id" name="ownerId">
+						{#if data.selectedOwner && !data.users.some((user) => user.github_id === data.selectedOwner)}
+							<option value="" selected>Pertahankan pemilik saat ini ({data.selectedOwner})</option>
+						{:else}
+							<option value="" selected={!data.selectedOwner}
+								>{data.selectedOwner ? 'Pertahankan pemilik saat ini' : 'Belum ditautkan'}</option
+							>
+						{/if}
+						{#each data.users as user (user.github_id)}<option
 								value={user.github_id}
+								disabled={!!user.banned_at && data.selectedOwner !== user.github_id}
 								selected={data.selectedOwner === user.github_id}
 								>@{user.login} ({user.github_id})</option
-							>{/each}</select
-					>
+							>{/each}
+						{#if data.selectedOwner}<option value="unlink">Lepas tautan pemilik</option>{/if}
+					</select>
 					<input type="hidden" name="originalId" value={data.selected.id} /><SubmissionFields
 						value={data.selected}
 						allowExpired
@@ -269,24 +337,22 @@
 	<section class="catalog-section" id="comments">
 		<h2>Moderasi komentar (100 terbaru)</h2>
 		{#each data.comments as comment (`${comment.source}:${comment.id}`)}<article
-				class="review-card"
+				class="comment-card"
 			>
-				<p>@{comment.login} · {comment.listing_id}</p>
-				{#if comment.source_url}<a
-						href={comment.source_url}
-						target="_blank"
-						rel="noopener noreferrer">Sumber GitHub Discussions</a
-					>{/if}
-				<p style="white-space: pre-wrap; overflow-wrap: anywhere">{comment.body}</p>
-				<form method="POST" action={comment.deleted_at ? '?/restoreComment' : '?/deleteComment'}>
-					<input type="hidden" name="id" value={comment.id} /><input
-						type="hidden"
-						name="source"
-						value={comment.source}
-					/><button class="danger-action"
-						>{comment.deleted_at ? 'Pulihkan komentar' : 'Hapus komentar'}</button
-					>
-				</form>
+				<header>
+					<CommentAuthor {comment} />
+					<CommentAction {comment} restore={!!comment.deleted_at} />
+				</header>
+				<p class="comment-meta">
+					<a href={resolve('/list/[id]', { id: comment.listing_id })}>{comment.listing_id}</a>
+					{#if comment.deleted_at}<span>Dihapus</span>{/if}
+					{#if comment.source_url}<a
+							href={comment.source_url}
+							target="_blank"
+							rel="noopener noreferrer">Sumber GitHub Discussions</a
+						>{/if}
+				</p>
+				<p class="comment-body">{comment.body}</p>
 			</article>{:else}<p>Belum ada komentar.</p>{/each}
 	</section>
 </main>
@@ -335,6 +401,58 @@
 		color: var(--color-accent);
 		font-size: 0.85rem;
 		font-weight: 700;
+	}
+	.admin-nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem 1rem;
+		margin: 1.25rem 0;
+	}
+	.admin-nav a,
+	.comment-meta a {
+		color: var(--color-accent);
+	}
+	.admin-nav a {
+		padding-block: 0.45rem;
+	}
+	.notification-panel {
+		border: 1px solid var(--border-color);
+		border-radius: 0.9rem;
+		background: var(--bg-secondary);
+		padding: 0.85rem 1rem;
+	}
+	.notification-panel summary,
+	.user-list summary {
+		cursor: pointer;
+		color: var(--text-primary);
+	}
+	.notification-panel .user-row {
+		flex-wrap: wrap;
+		overflow-wrap: anywhere;
+	}
+	.comment-card {
+		margin-top: 0.75rem;
+		padding: 1rem;
+		border: 1px solid var(--border-color);
+		border-radius: 0.75rem;
+	}
+	.comment-card header {
+		display: flex;
+		justify-content: space-between;
+		align-items: start;
+		gap: 0.5rem;
+	}
+	.comment-meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 0.8rem;
+		margin-block: 0.6rem;
+		font-size: 0.8rem;
+		overflow-wrap: anywhere;
+	}
+	.comment-body {
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
 	}
 	.summary-grid {
 		display: grid;

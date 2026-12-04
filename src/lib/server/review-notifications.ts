@@ -41,5 +41,5 @@ export async function mutateReview(
 	} catch {
 		/* The durable event remains available for admin retry. No private payload is logged. */
 	}
-	return true;
+	return result[0];
 }

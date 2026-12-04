@@ -7,7 +7,7 @@ export const GET: RequestHandler = async ({ locals, platform }) => {
 	signedIn(locals, true);
 	const row = await requireDb(platform)
 		.prepare(
-			"SELECT COUNT(*) AS pending FROM submissions WHERE state IN ('pending','needs_changes') AND withdrawn_at IS NULL"
+			"SELECT COUNT(*) AS pending FROM submissions WHERE state = 'pending' AND withdrawn_at IS NULL"
 		)
 		.first<{ pending: number }>();
 	return json(
