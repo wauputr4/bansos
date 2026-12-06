@@ -52,5 +52,11 @@ export const GET: RequestHandler = async ({ url, cookies, platform }) => {
 	const db = requireDb(platform);
 	await upsertUser(db, profile, env.OWNER_GITHUB_ID);
 	await startSession(db, cookies, profile.id, url.protocol === 'https:');
-	redirect(303, next === 'contribute' ? '/contribute/#form' : '/dashboard/');
+	const target =
+		next === 'contribute'
+			? '/contribute/#form'
+			: next && next.startsWith('/') && !next.startsWith('//') && !next.includes('\\')
+				? next
+				: '/dashboard/';
+	redirect(303, target);
 };

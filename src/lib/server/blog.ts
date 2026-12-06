@@ -131,41 +131,39 @@ export async function getBlogPostBySlug(db: D1Database | undefined, slug: string
 export async function saveBlogPost(
 	db: D1Database | undefined,
 	post: Omit<BlogPost, 'updatedAt'>
-): Promise<BlogPost> {
+): Promise<{ ok: true; post: BlogPost } | { ok: false; reason: 'duplicate' }> {
+	const existing = await getBlogPostBySlug(db, post.slug);
+	if (existing) {
+		return { ok: false, reason: 'duplicate' };
+	}
+
 	const now = new Date().toISOString();
 	const full: BlogPost = { ...post, updatedAt: now };
 	if (db) {
-		await db
-			.prepare(
-				`INSERT INTO blog_posts (slug, title, excerpt, content, thumbnail_url, related_bansos_ids, author_name, status, published_at, updated_at)
-				 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-				 ON CONFLICT(slug) DO UPDATE SET
-				   title = excluded.title,
-				   excerpt = excluded.excerpt,
-				   content = excluded.content,
-				   thumbnail_url = excluded.thumbnail_url,
-				   related_bansos_ids = excluded.related_bansos_ids,
-				   author_name = excluded.author_name,
-				   status = excluded.status,
-				   updated_at = excluded.updated_at`
-			)
-			.bind(
-				full.slug,
-				full.title,
-				full.excerpt,
-				full.content,
-				full.thumbnailUrl || null,
-				JSON.stringify(full.relatedBansosIds),
-				full.authorName,
-				full.status,
-				full.publishedAt,
-				full.updatedAt
-			)
-			.run();
+		try {
+			await db
+				.prepare(
+					`INSERT INTO blog_posts (slug, title, excerpt, content, thumbnail_url, related_bansos_ids, author_name, status, published_at, updated_at)
+					 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+				)
+				.bind(
+					full.slug,
+					full.title,
+					full.excerpt,
+					full.content,
+					full.thumbnailUrl || null,
+					JSON.stringify(full.relatedBansosIds),
+					full.authorName,
+					full.status,
+					full.publishedAt,
+					full.updatedAt
+				)
+				.run();
+		} catch {
+			return { ok: false, reason: 'duplicate' };
+		}
 	} else {
-		const idx = SEED_POSTS.findIndex((p) => p.slug === full.slug);
-		if (idx >= 0) SEED_POSTS[idx] = full;
-		else SEED_POSTS.unshift(full);
+		SEED_POSTS.unshift(full);
 	}
-	return full;
+	return { ok: true, post: full };
 }

@@ -24,7 +24,7 @@
 			dateModified: post.updatedAt,
 			author: { '@type': 'Person', name: post.authorName },
 			publisher: { '@type': 'Organization', name: 'bansos.dev', url: 'https://bansos.dev' }
-		})
+		}).replace(/</g, '\\u003c')
 	);
 </script>
 

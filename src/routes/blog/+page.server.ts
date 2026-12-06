@@ -47,7 +47,7 @@ export const actions: Actions = {
 					.filter(Boolean)
 			: [];
 
-		await saveBlogPost(platform?.env.DB, {
+		const saved = await saveBlogPost(platform?.env.DB, {
 			slug,
 			title,
 			excerpt,
@@ -58,6 +58,10 @@ export const actions: Actions = {
 			status: 'published',
 			publishedAt: new Date().toISOString().slice(0, 10)
 		});
+
+		if (!saved.ok) {
+			return fail(409, { error: 'Slug artikel sudah digunakan. Silakan gunakan judul lain.' });
+		}
 
 		return { success: true, slug };
 	}
