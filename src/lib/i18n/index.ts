@@ -39,26 +39,32 @@ export function isValidLocale(loc: string | null | undefined): loc is SupportedL
 	return loc != null && availableCodes.includes(loc as SupportedLocale);
 }
 
-function getInitialLocale(): SupportedLocale {
-	if (!browser) return 'id';
+function getInitialLocale(serverDefault: SupportedLocale = 'id'): SupportedLocale {
+	if (!browser) return serverDefault;
 	const stored = localStorage.getItem('bansos-locale');
 	if (isValidLocale(stored)) return stored;
-	const sysLang = window.navigator.language.toLowerCase();
-	const sysCode = sysLang.split('-')[0];
-	if (isValidLocale(sysCode)) return sysCode as SupportedLocale;
-	return 'en';
+	return serverDefault;
+}
+
+export function applyDefaultLocale(serverDefault: string | null | undefined) {
+	if (!isValidLocale(serverDefault)) return;
+	if (browser) {
+		const stored = localStorage.getItem('bansos-locale');
+		if (isValidLocale(stored)) return;
+	}
+	locale.set(serverDefault);
+	currentLocale.set(serverDefault);
 }
 
 init({
 	fallbackLocale: 'en',
-	initialLocale: getInitialLocale()
+	initialLocale: getInitialLocale('id')
 });
 
-// Persist locale changes
+// Persist locale changes (only when explicitly switched by user)
 if (browser) {
 	locale.subscribe(($locale) => {
 		if (isValidLocale($locale)) {
-			localStorage.setItem('bansos-locale', $locale);
 			currentLocale.set($locale);
 		}
 	});
@@ -66,6 +72,9 @@ if (browser) {
 
 export function switchLocale(newLocale: SupportedLocale) {
 	if (isValidLocale(newLocale)) {
+		if (browser) {
+			localStorage.setItem('bansos-locale', newLocale);
+		}
 		locale.set(newLocale);
 	}
 }
