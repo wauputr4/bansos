@@ -1,8 +1,6 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { dev } from '$app/environment';
-import fs from 'node:fs/promises';
-import path from 'node:path';
 
 export const prerender = false;
 
@@ -13,6 +11,7 @@ const ALLOWED_TYPES: Record<string, string> = {
 	'image/gif': 'gif'
 };
 const MAX_BYTES = 2 * 1024 * 1024; // 2MB
+const MAX_INLINE_BYTES = 512 * 1024; // 512KB fallback when R2 is not bound
 
 type R2BucketLike = {
 	put: (
@@ -21,6 +20,15 @@ type R2BucketLike = {
 		options?: { httpMetadata?: { contentType?: string } }
 	) => Promise<unknown>;
 };
+
+function toBase64(bytes: Uint8Array): string {
+	let binary = '';
+	const chunk = 0x8000;
+	for (let i = 0; i < bytes.length; i += chunk) {
+		binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+	}
+	return btoa(binary);
+}
 
 export const POST: RequestHandler = async ({ request, locals, platform }) => {
 	if (!dev && !locals.user) {
@@ -50,12 +58,10 @@ export const POST: RequestHandler = async ({ request, locals, platform }) => {
 		return json({ url: `/api/media/${key}`, key });
 	}
 
-	if (dev) {
-		const outPath = path.join(process.cwd(), 'static', 'uploads', key);
-		await fs.mkdir(path.dirname(outPath), { recursive: true });
-		await fs.writeFile(outPath, new Uint8Array(buffer));
-		return json({ url: `/uploads/${key}`, key });
+	if (file.size > MAX_INLINE_BYTES) {
+		error(400, 'Ukuran gambar maksimal 512 KB saat storage R2 belum aktif.');
 	}
 
-	error(503, 'Storage R2 (MEDIA_BUCKET) belum dikonfigurasi.');
+	const dataUrl = `data:${file.type};base64,${toBase64(new Uint8Array(buffer))}`;
+	return json({ url: dataUrl, key });
 };
