@@ -21,6 +21,7 @@ import {
 	discordEnabled,
 	reviewDiscordEnabled
 } from '$lib/server/discord';
+import { dispatchWebPush, webPushEnabled } from '$lib/server/web-push';
 import type { BansosItem } from '$lib/data/bansos';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -116,8 +117,14 @@ export const actions: Actions = {
 		const form = await readSubmissionForm(request);
 		const key = String(form.get('key') || '');
 		const kind = String(form.get('kind') || 'approved');
-		if (!['approved', 'review'].includes(kind))
+		if (!['approved', 'review', 'push'].includes(kind))
 			return fail(400, { message: 'Jenis notifikasi tidak valid.' });
+		if (kind === 'push') {
+			if (!webPushEnabled({ ...platform?.env, ...env }))
+				return fail(400, { message: 'Pengiriman Web Push dimatikan pada lingkungan ini.' });
+			await dispatchWebPush(requireDb(platform), key, { ...platform?.env, ...env });
+			redirect(303, '/admin/?notifications=1#notifications');
+		}
 		if (!(kind === 'review' ? reviewDiscordEnabled : discordEnabled)({ ...platform?.env, ...env }))
 			return fail(400, { message: 'Pengiriman Discord dimatikan pada lingkungan ini.' });
 		await dispatchDiscord(
@@ -256,7 +263,9 @@ export const actions: Actions = {
 						`INSERT INTO catalog_items (id, payload, state, submission_id, owner_github_id) SELECT ?, ?, 'published', ?, ? WHERE EXISTS (${eligible}) ON CONFLICT(id) DO NOTHING`
 					)
 					.bind(payload.id, serialized, id, row.github_id, id, row.payload, reviewVersion);
-		const result = await db.batch([
+		const isNewListing = !previous && !row.revision_of;
+		const pushEventKey = `push:${payload.id}`;
+		const batchStatements = [
 			write,
 			db
 				.prepare(
@@ -269,12 +278,34 @@ export const actions: Actions = {
 					'INSERT INTO notification_outbox (event_key, listing_id, payload) SELECT ?, ?, ? WHERE changes() = 1 ON CONFLICT(event_key) DO NOTHING'
 				)
 				.bind(eventKey, payload.id, JSON.stringify(discordMessage(item, site, !!row.revision_of)))
-		]);
+		];
+		if (isNewListing) {
+			batchStatements.push(
+				db
+					.prepare(
+						'INSERT INTO push_notification_outbox (event_key, listing_id, payload) SELECT ?, ?, ? WHERE changes() = 1 ON CONFLICT(event_key) DO NOTHING'
+					)
+					.bind(
+						pushEventKey,
+						payload.id,
+						JSON.stringify({
+							title: `Bansos Baru: ${item.title}`,
+							body: `${item.provider}: ${item.description.slice(0, 140)}`,
+							url: `/list/${payload.id}/`
+						})
+					)
+			);
+		}
+		const result = await db.batch(batchStatements);
 		if (result[0]?.meta?.changes !== 1 || result[1]?.meta?.changes !== 1)
 			return fail(409, {
 				message: `Usulan berubah saat disetujui (versi target ${nextVersion}). Muat ulang.`
 			});
-		await dispatchDiscord(db, eventKey, { ...platform?.env, ...env }).catch(() => {});
+		const runtimeConfig = { ...platform?.env, ...env };
+		await dispatchDiscord(db, eventKey, runtimeConfig).catch(() => {});
+		if (isNewListing) {
+			await dispatchWebPush(db, pushEventKey, runtimeConfig).catch(() => {});
+		}
 		redirect(303, '/admin/');
 	},
 	moderate: async ({ locals, platform, request }) => {

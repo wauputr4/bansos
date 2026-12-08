@@ -141,11 +141,35 @@
 
 	let mouseX = $state(0);
 	let mouseY = $state(0);
-	let pushStatus = $state<'idle' | 'subscribed' | 'denied' | 'unsupported' | 'loading'>('idle');
+	let pushStatus = $state<
+		'idle' | 'subscribed' | 'denied' | 'unsupported' | 'unavailable' | 'error' | 'loading'
+	>('idle');
+
+	function urlBase64ToUint8Array(base64String: string): Uint8Array<ArrayBuffer> {
+		const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+		const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+		const rawData = atob(base64);
+		const buffer = new ArrayBuffer(rawData.length);
+		const outputArray = new Uint8Array(buffer);
+		for (let i = 0; i < rawData.length; ++i) {
+			outputArray[i] = rawData.charCodeAt(i);
+		}
+		return outputArray;
+	}
 
 	async function enableDealPush() {
-		if (typeof window === 'undefined' || !('Notification' in window) || !('serviceWorker' in navigator)) {
+		if (
+			typeof window === 'undefined' ||
+			!('Notification' in window) ||
+			!('serviceWorker' in navigator) ||
+			!('PushManager' in window)
+		) {
 			pushStatus = 'unsupported';
+			return;
+		}
+		const vapidKey = (import.meta.env.VITE_VAPID_PUBLIC_KEY || '').trim();
+		if (!vapidKey) {
+			pushStatus = 'unavailable';
 			return;
 		}
 		pushStatus = 'loading';
@@ -156,21 +180,27 @@
 				return;
 			}
 			const reg = await navigator.serviceWorker.register('/sw.js');
-			const vapidKey = (import.meta.env.VITE_VAPID_PUBLIC_KEY || '').trim();
-			if (vapidKey && 'pushManager' in reg) {
-				const sub = await reg.pushManager.subscribe({
+			await navigator.serviceWorker.ready;
+			let sub = await reg.pushManager.getSubscription();
+			if (!sub) {
+				sub = await reg.pushManager.subscribe({
 					userVisibleOnly: true,
-					applicationServerKey: vapidKey
-				});
-				await fetch('/api/push/subscribe', {
-					method: 'POST',
-					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify(sub.toJSON())
+					applicationServerKey: urlBase64ToUint8Array(vapidKey)
 				});
 			}
-			pushStatus = 'subscribed';
+			const res = await fetch('/api/push/subscribe', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify(sub.toJSON())
+			});
+			if (!res.ok) {
+				pushStatus = 'error';
+				return;
+			}
+			const payload = (await res.json().catch(() => null)) as { ok?: boolean } | null;
+			pushStatus = payload?.ok ? 'subscribed' : 'error';
 		} catch {
-			pushStatus = 'denied';
+			pushStatus = 'error';
 		}
 	}
 	let isHovered = $state(false);
@@ -350,6 +380,10 @@
 					Izin Notifikasi Ditolak
 				{:else if pushStatus === 'unsupported'}
 					Browser Tidak Mendukung Push
+				{:else if pushStatus === 'unavailable'}
+					Notifikasi Belum Tersedia
+				{:else if pushStatus === 'error'}
+					Gagal Mengaktifkan, Coba Lagi
 				{:else}
 					Aktifkan Notifikasi Deal Baru
 				{/if}
