@@ -12,7 +12,7 @@
 	let selectedTags: string[] = $state([]);
 	let selectedStatuses: string[] = $state([]);
 	let selectedValidities: string[] = $state([]);
-	let sortOrder: 'newest' | 'oldest' | 'popular' = $state('newest');
+	let sortOrder: 'default' | 'newest' | 'oldest' | 'popular' = $state('default');
 	let filterExpanded = $state(false);
 	let currentPage = $state(1);
 	let searchQuery = $state('');
@@ -63,7 +63,7 @@
 			selectedStatuses.length === 0 &&
 			selectedValidities.length === 0 &&
 			!searchQuery.trim() &&
-			sortOrder === 'newest'
+			sortOrder === 'default'
 	);
 	const featuredBansos = $derived(
 		isDefaultView
@@ -256,6 +256,42 @@
 		<div class="controls-wrapper">
 			<div class="search-box-wrapper">
 				<SearchBox bind:searchQuery placeholder={$t('list.searchPlaceholder')} />
+			</div>
+
+			<div class="quick-sort-tabs" role="tablist" aria-label={$t('list.filterSortLabel')}>
+				<button
+					type="button"
+					role="tab"
+					aria-selected={sortOrder === 'default'}
+					class="quick-sort-btn"
+					class:active={sortOrder === 'default'}
+					onclick={() => (sortOrder = 'default')}
+				>
+					<i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+					<span>Default</span>
+				</button>
+				<button
+					type="button"
+					role="tab"
+					aria-selected={sortOrder === 'popular'}
+					class="quick-sort-btn"
+					class:active={sortOrder === 'popular'}
+					onclick={() => (sortOrder = 'popular')}
+				>
+					<i class="fa-solid fa-fire" aria-hidden="true"></i>
+					<span>Hot</span>
+				</button>
+				<button
+					type="button"
+					role="tab"
+					aria-selected={sortOrder === 'newest'}
+					class="quick-sort-btn"
+					class:active={sortOrder === 'newest'}
+					onclick={() => (sortOrder = 'newest')}
+				>
+					<i class="fa-solid fa-clock" aria-hidden="true"></i>
+					<span>{$t('list.sortNewest')}</span>
+				</button>
 			</div>
 
 			<div class="filter-card">
@@ -1068,6 +1104,59 @@
 		}
 		.mobile-only-categories {
 			display: none;
+		}
+	}
+
+	.quick-sort-tabs {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		padding: 0.25rem;
+		border-radius: 0.75rem;
+		border: 1px solid var(--border-color);
+		background: var(--bg-card);
+		flex-shrink: 0;
+	}
+
+	.quick-sort-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.48rem 0.8rem;
+		border-radius: 0.55rem;
+		border: 1px solid transparent;
+		background: transparent;
+		color: var(--text-secondary);
+		font-size: 0.82rem;
+		font-weight: 700;
+		cursor: pointer;
+		transition:
+			background-color 0.18s ease,
+			color 0.18s ease,
+			border-color 0.18s ease;
+		white-space: nowrap;
+	}
+
+	.quick-sort-btn:hover {
+		color: var(--text-primary);
+		background: color-mix(in srgb, var(--text-primary) 5%, transparent);
+	}
+
+	.quick-sort-btn.active {
+		color: #06130f;
+		background: var(--color-accent);
+		border-color: var(--color-accent);
+	}
+
+	@media (max-width: 48rem) {
+		.quick-sort-tabs {
+			width: 100%;
+			justify-content: space-between;
+		}
+		.quick-sort-btn {
+			flex: 1;
+			justify-content: center;
+			padding: 0.45rem 0.5rem;
 		}
 	}
 </style>

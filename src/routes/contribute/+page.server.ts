@@ -5,9 +5,15 @@ import { parseSubmission, readSubmissionForm } from '$lib/server/submission';
 import { env } from '$env/dynamic/private';
 import type { Actions, PageServerLoad } from './$types';
 
-export const load: PageServerLoad = async ({ parent }) => ({
-	mcpUrl: (await parent()).demoMode ? 'http://127.0.0.1:5199/mcp' : env.BANSOS_MCP_URL || null
-});
+export const load: PageServerLoad = async ({ parent, platform }) => {
+	const { demoMode } = await parent();
+	const platformEnv = platform?.env as Record<string, string | undefined> | undefined;
+	return {
+		mcpUrl: demoMode
+			? 'http://127.0.0.1:5199/mcp'
+			: platformEnv?.BANSOS_MCP_URL || env.BANSOS_MCP_URL || 'https://mcp.bansos.dev/mcp'
+	};
+};
 
 export const actions: Actions = {
 	create: async ({ locals, platform, request }) => {

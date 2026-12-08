@@ -19,6 +19,7 @@
 	} from '$lib/data/bansos';
 	let { data } = $props();
 	const bansosList = $derived(data.items);
+	const latestBlogList = $derived(data.latestBlogs ?? []);
 
 	const repo = 'wauputr4/bansos';
 	const repoUrl = `https://github.com/${repo}`;
@@ -405,6 +406,37 @@
 		</div>
 	</header>
 
+	{#if latestBlogList.length > 0}
+		<section class="latest-blog-section container" aria-labelledby="latest-blog-heading">
+			<div class="section-header-row">
+				<h2 id="latest-blog-heading" class="section-heading">
+					<i class="fa-solid fa-newspaper"></i>
+					Blog &amp; Tutorial Terbaru
+				</h2>
+				<a href={resolve('/blog')} class="view-all-link">
+					{$t('home.viewAll')}
+					<i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+				</a>
+			</div>
+			<div class="latest-blog-grid">
+				{#each latestBlogList as post (post.slug)}
+					<a href="/blog/{post.slug}/" class="glass-card blog-highlight-card">
+						{#if post.thumbnailUrl}
+							<div class="blog-thumb-wrap">
+								<img src={post.thumbnailUrl} alt={post.title} loading="lazy" />
+							</div>
+						{/if}
+						<div class="blog-card-body">
+							<span class="blog-meta">{post.publishedAt} · {post.authorName}</span>
+							<h3>{post.title}</h3>
+							<p>{post.excerpt}</p>
+						</div>
+					</a>
+				{/each}
+			</div>
+		</section>
+	{/if}
+
 	<!-- Kelebihan Section -->
 	<section class="advantages-section container">
 		<h2 class="advantages-title text-gradient">{$t('home.advantagesTitle')}</h2>
@@ -436,48 +468,6 @@
 			<div class="disclaimer-copy">
 				<h3>{$t('home.disclaimerTitle')}</h3>
 				<p>{$t('home.disclaimerText')}</p>
-			</div>
-		</div>
-	</section>
-
-	<!-- Contribution & GitHub Section -->
-	<section class="github-section container">
-		<div class="glass-card github-card">
-			<h2><i class="fa-solid fa-handshake"></i> {$t('home.ossTitle')}</h2>
-			<p class="text-pretty">{$t('home.ossDesc')}</p>
-			<div class="repo-live-panel" aria-label={$t('home.statsAria')}>
-				<div class="commit-contributor-panel">
-					<span class="repo-panel-label">{$t('home.ossContribLabel')}</span>
-					<div class="contributors-stack" aria-label={$t('home.ossContribStackAria')}>
-						{#each communityContributors as contributor (contributor.login)}
-							<a
-								href={resolve('/[slug]', { slug: contributor.login })}
-								class="contributor-avatar"
-								aria-label={$t('home.ossContribAria', {
-									values: { name: contributor.name, count: contributor.count }
-								})}
-							>
-								{#if contributor.avatar}
-									<img src={contributor.avatar} alt={contributor.name} loading="lazy" />
-								{:else}
-									<span class="contributor-initial" aria-hidden="true">
-										{getContributorInitials(contributor.name)}
-									</span>
-								{/if}
-							</a>
-						{/each}
-					</div>
-				</div>
-			</div>
-			<div class="github-actions">
-				<a href={resolve('/contribute')} class="btn-secondary">
-					<i class="fa-solid fa-code-pull-request btn-icon" aria-hidden="true"></i>
-					{$t('home.ossContributeBtn')}
-				</a>
-				<a href={resolve('/about')} class="btn-text">
-					{$t('home.ossLearnMore')}
-					<i class="fa-solid fa-arrow-right btn-icon" aria-hidden="true"></i>
-				</a>
 			</div>
 		</div>
 	</section>
@@ -1216,5 +1206,113 @@
 			flex-direction: column;
 			gap: 0.75rem;
 		}
+	}
+
+	.latest-blog-section {
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+	}
+
+	.section-header-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		flex-wrap: wrap;
+	}
+
+	.section-heading {
+		margin: 0;
+		font-size: var(--font-size-h2);
+		color: var(--text-primary);
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+	}
+
+	.section-heading i {
+		color: var(--color-accent);
+	}
+
+	.view-all-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		color: var(--color-accent);
+		font-weight: 700;
+		font-size: 0.9rem;
+		text-decoration: none;
+	}
+
+	.view-all-link:hover {
+		text-decoration: underline;
+	}
+
+	.latest-blog-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+		gap: 1.25rem;
+	}
+
+	.blog-highlight-card {
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+		text-decoration: none;
+		padding: 0;
+		transition:
+			transform 0.2s ease,
+			border-color 0.2s ease;
+	}
+
+	.blog-highlight-card:hover {
+		transform: translateY(-2px);
+		border-color: var(--color-accent);
+	}
+
+	.blog-thumb-wrap {
+		aspect-ratio: 16 / 9;
+		overflow: hidden;
+		background: var(--bg-secondary);
+		border-bottom: 1px solid var(--border-color);
+	}
+
+	.blog-thumb-wrap img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+
+	.blog-card-body {
+		padding: 1.1rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+	}
+
+	.blog-meta {
+		font-size: 0.78rem;
+		color: var(--text-muted);
+	}
+
+	.blog-card-body h3 {
+		margin: 0;
+		font-size: 1.05rem;
+		line-height: 1.35;
+		color: var(--text-primary);
+	}
+
+	.blog-card-body p {
+		margin: 0;
+		font-size: 0.88rem;
+		line-height: 1.5;
+		color: var(--text-secondary);
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
 	}
 </style>
