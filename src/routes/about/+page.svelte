@@ -38,11 +38,11 @@
 				<p>{$t('about.infoCards.easyDesc')}</p>
 			</section>
 			<section class="info-card">
-				<h2><i class="fa-solid fa-eye"></i> {$t('about.infoCards.transparentTitle')}</h2>
+				<h2><i class="fa-solid fa-newspaper"></i> {$t('about.infoCards.transparentTitle')}</h2>
 				<p>{$t('about.infoCards.transparentDesc')}</p>
 			</section>
 			<section class="info-card">
-				<h2><i class="fa-solid fa-code"></i> {$t('about.infoCards.opensourceTitle')}</h2>
+				<h2><i class="fa-solid fa-bell"></i> {$t('about.infoCards.opensourceTitle')}</h2>
 				<p>{$t('about.infoCards.opensourceDesc')}</p>
 			</section>
 			<section class="info-card">
@@ -203,27 +203,13 @@
 					</h3>
 					<p>{$t('about.sponsorCodeDesc')}</p>
 					<div class="support-actions">
-						<a
-							href="https://github.com/wauputr4/bansos"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="contrib-pill github-star-pill"
-						>
-							<i class="fa-brands fa-github"></i>
-							{$t('about.sponsorStarBtn')}
-						</a>
-						<a
-							href="https://gitlab.com/wauputr4/bansos"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="contrib-pill github-star-pill"
-						>
-							<i class="fa-brands fa-gitlab"></i>
-							{$t('about.sponsorStarBtn')}
-						</a>
 						<a href={resolve('/contribute')} class="contrib-pill submit-bansos-pill">
 							<i class="fa-solid fa-plus"></i>
 							{$t('about.sponsorPrBtn')}
+						</a>
+						<a href={resolve('/blog')} class="contrib-pill">
+							<i class="fa-solid fa-pen-nib"></i>
+							Blog &amp; Tutorial
 						</a>
 					</div>
 				</div>

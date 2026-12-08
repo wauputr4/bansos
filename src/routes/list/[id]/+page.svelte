@@ -88,6 +88,35 @@
 	const currentLocale = $derived($locale || 'id');
 	const currentDateLocale = $derived(currentLocale === 'en' ? 'en-US' : 'id-ID');
 	const giscusLang = $derived(currentLocale === 'en' ? 'en' : 'id');
+	const FREE_DETAIL_LIMIT = 4;
+	let requiresLoginForClaim = $state(false);
+	let loginClaimHref = $derived(
+		item ? `/auth/github?next=${encodeURIComponent(`/list/${item.id}/`)}` : '/auth/github'
+	);
+
+	$effect(() => {
+		if (!browser || !item) return;
+		if (data.viewer) {
+			requiresLoginForClaim = false;
+			return;
+		}
+		try {
+			const key = 'bansos_viewed_ids';
+			const raw = localStorage.getItem(key);
+			const viewed: string[] = raw ? JSON.parse(raw) : [];
+			if (viewed.includes(item.id)) {
+				requiresLoginForClaim = false;
+			} else if (viewed.length < FREE_DETAIL_LIMIT) {
+				viewed.push(item.id);
+				localStorage.setItem(key, JSON.stringify(viewed));
+				requiresLoginForClaim = false;
+			} else {
+				requiresLoginForClaim = true;
+			}
+		} catch {
+			requiresLoginForClaim = false;
+		}
+	});
 	const detailT = $derived(
 		(key: string, values?: Record<string, string | number | boolean | Date | null | undefined>) =>
 			values ? $t(`detail.${key}`, { values }) : $t(`detail.${key}`)
@@ -481,17 +510,24 @@
 								{detailT('promoDesc', { provider: item.provider })}
 							</p>
 							<div class="promo-clipboard-box">
-								<code>{item.promoCode}</code>
-								<button
-									class="btn-primary copy-btn"
-									onclick={(e) => copyCode(item.promoCode || '', e)}
-								>
-									{#if copied}
-										<i class="fa-solid fa-check"></i> {$t('common.copied')}
-									{:else}
-										<i class="fa-solid fa-copy"></i> {$t('common.copy')}
-									{/if}
-								</button>
+								{#if requiresLoginForClaim}
+									<code>••••••••••</code>
+									<a href={loginClaimHref} class="btn-primary copy-btn">
+										<i class="fa-solid fa-lock"></i> Masuk untuk Buka
+									</a>
+								{:else}
+									<code>{item.promoCode}</code>
+									<button
+										class="btn-primary copy-btn"
+										onclick={(e) => copyCode(item.promoCode || '', e)}
+									>
+										{#if copied}
+											<i class="fa-solid fa-check"></i> {$t('common.copied')}
+										{:else}
+											<i class="fa-solid fa-copy"></i> {$t('common.copy')}
+										{/if}
+									</button>
+								{/if}
 							</div>
 						</section>
 					{/if}
@@ -512,15 +548,22 @@
 					</section>
 
 					<div class="action-footer">
-						<a
-							href={item.ctaLink}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="btn-primary cta-btn"
-						>
-							<i class="fa-solid fa-rocket"></i>
-							{detailT('ctaOfficial')}
-						</a>
+						{#if requiresLoginForClaim}
+							<a href={loginClaimHref} class="btn-primary cta-btn">
+								<i class="fa-brands fa-github"></i>
+								Masuk dengan GitHub untuk Buka Link &amp; Voucher
+							</a>
+						{:else}
+							<a
+								href={resolve(`/go/${item.id}`)}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="btn-primary cta-btn"
+							>
+								<i class="fa-solid fa-rocket"></i>
+								{detailT('ctaOfficial')}
+							</a>
+						{/if}
 					</div>
 				</article>
 
@@ -547,22 +590,59 @@
 				{/if}
 			</div>
 
-			<!-- Right Column: Sidebar (Meta & Recommendations) -->
+			<!-- Right Column: Sidebar (Sticky Claim Box & Recommendations) -->
 			<aside class="detail-sidebar-col">
-				{#if source}
-					<div class="detail-sidebar-meta">
-						<div class="meta-card">
-							<span class="meta-label"
-								><i class="fa-solid fa-link"></i> {detailT('officialSource')}</span
+				<div class="detail-sidebar-meta sticky-claim-box">
+					<div class="meta-card claim-card-primary">
+						{#if requiresLoginForClaim}
+							<p class="claim-gate-note">
+								<i class="fa-solid fa-lock"></i> Kamu sudah melihat 4 halaman bansos. Masuk gratis dengan GitHub untuk membuka tautan klaim &amp; voucher lainnya.
+							</p>
+							<a href={loginClaimHref} class="btn-primary sidebar-claim-btn">
+								<i class="fa-brands fa-github"></i>
+								Masuk untuk Klaim
+							</a>
+						{:else}
+							<a
+								href={resolve(`/go/${item.id}`)}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="btn-primary sidebar-claim-btn"
 							>
-							{#if sourceIsUrl}
-								<a href={source} target="_blank" rel="noopener noreferrer">{displaySource}</a>
-							{:else}
-								<strong>{source}</strong>
+								<i class="fa-solid fa-rocket"></i>
+								{detailT('ctaOfficial')}
+							</a>
+							{#if item.promoCode}
+								<div class="sidebar-promo-box">
+									<code>{item.promoCode}</code>
+									<button
+										type="button"
+										class="sidebar-copy-btn"
+										onclick={(e) => copyCode(item.promoCode || '', e)}
+									>
+										{#if copied}
+											<i class="fa-solid fa-check"></i> {$t('common.copied')}
+										{:else}
+											<i class="fa-solid fa-copy"></i> {$t('common.copy')}
+										{/if}
+									</button>
+								</div>
 							{/if}
-						</div>
+						{/if}
+						{#if source}
+							<div class="sidebar-source-row">
+								<span class="meta-label"
+									><i class="fa-solid fa-link"></i> {detailT('officialSource')}</span
+								>
+								{#if sourceIsUrl}
+									<a href={source} target="_blank" rel="noopener noreferrer">{displaySource}</a>
+								{:else}
+									<strong>{source}</strong>
+								{/if}
+							</div>
+						{/if}
 					</div>
-				{/if}
+				</div>
 
 				<div class="sidebar-recommendations-header">
 					<h3 class="sidebar-recommendations-title">
@@ -602,24 +682,6 @@
 					<a href={resolve('/contribute')} class="btn-primary">
 						<i class="fa-solid fa-code-pull-request"></i>
 						{detailT('submitNew')}
-					</a>
-					<a
-						href="https://github.com/wauputr4/bansos"
-						target="_blank"
-						rel="noopener noreferrer"
-						class="btn-secondary"
-					>
-						<i class="fa-brands fa-github"></i>
-						{detailT('starGitlab')}
-					</a>
-					<a
-						href="https://gitlab.com/wauputr4/bansos"
-						target="_blank"
-						rel="noopener noreferrer"
-						class="btn-secondary"
-					>
-						<i class="fa-brands fa-gitlab"></i>
-						{detailT('starGitlab')}
 					</a>
 				</div>
 			</div>
@@ -775,6 +837,71 @@
 		flex-direction: column;
 		gap: 1rem;
 		margin-bottom: 1.5rem;
+	}
+
+	.sticky-claim-box {
+		position: sticky;
+		top: 5.5rem;
+		z-index: 5;
+	}
+
+	.claim-card-primary {
+		display: flex;
+		flex-direction: column;
+		gap: 0.85rem;
+		border: 1px solid var(--color-accent-glow);
+	}
+
+	.sidebar-claim-btn {
+		width: 100%;
+		justify-content: center;
+		padding: 0.85rem 1rem;
+		font-weight: 700;
+		text-decoration: none;
+		gap: 0.5rem;
+	}
+
+	.sidebar-promo-box {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		padding: 0.5rem 0.65rem;
+		border-radius: 0.65rem;
+		background: var(--bg-surface);
+		border: 1px dashed var(--color-accent);
+	}
+
+	.sidebar-promo-box code {
+		font-weight: 700;
+		font-size: 0.9rem;
+		color: var(--color-accent);
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.sidebar-copy-btn {
+		background: var(--color-accent);
+		color: #fff;
+		border: none;
+		border-radius: 0.45rem;
+		padding: 0.35rem 0.65rem;
+		font-size: 0.78rem;
+		font-weight: 600;
+		cursor: pointer;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		flex-shrink: 0;
+	}
+
+	.sidebar-source-row {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		padding-top: 0.5rem;
+		border-top: 1px solid var(--border-color);
 	}
 
 	@media (min-width: 48rem) {

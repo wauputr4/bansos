@@ -2,9 +2,11 @@ export const prerender = false;
 
 import { getAllContributors, getProviderStats } from '$lib/data/bansos';
 import { catalogItems } from '$lib/server/dynamic-catalog';
+import { listBlogPosts } from '$lib/server/blog';
 
 export async function GET({ platform }: { platform?: App.Platform }) {
 	const bansosList = await catalogItems(platform?.env.DB);
+	const blogPosts = await listBlogPosts(platform?.env.DB);
 	const today = new Date().toISOString().split('T')[0];
 
 	let sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -38,7 +40,23 @@ export async function GET({ platform }: { platform?: App.Platform }) {
     <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bansos.dev/blog/</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>`;
+
+	blogPosts.forEach((post) => {
+		sitemap += `
+  <url>
+    <loc>https://bansos.dev/blog/${post.slug}/</loc>
+    <lastmod>${post.publishedAt || today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>`;
+	});
 
 	bansosList.forEach((item) => {
 		sitemap += `

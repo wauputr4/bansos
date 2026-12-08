@@ -51,9 +51,12 @@
 			<span class="featured-badge"><i class="fa-solid fa-fire"></i> FEATURED</span>
 		{/if}
 		<div class="tags-scroll-container">
-			{#each item.tags as tag (tag)}
+			{#each item.tags.slice(0, 2) as tag (tag)}
 				<span class="tag-badge">{tag}</span>
 			{/each}
+			{#if item.tags.length > 2}
+				<span class="tag-badge tag-more">+{item.tags.length - 2}</span>
+			{/if}
 		</div>
 		<div class="status-container">
 			<span class="status-badge status-{status}">
@@ -133,9 +136,11 @@
 			<a href={resolve(`/list/${item.id}`)} class="btn-primary"> {$t('common.viewClaimGuide')} </a>
 		</div>
 		<div class="card-stats">
-			<span class="stat-icon" title="Views"
-				><i class="fa-regular fa-eye"></i> {formatNumber(views)}</span
-			>
+			{#if views >= 5}
+				<span class="stat-icon" title="Views"
+					><i class="fa-regular fa-eye"></i> {formatNumber(views)}</span
+				>
+			{/if}
 			{#if comments > 0}
 				<span class="stat-icon" title="Comments"
 					><i class="fa-regular fa-comment"></i> {formatNumber(comments)}</span

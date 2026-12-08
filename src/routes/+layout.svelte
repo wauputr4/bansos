@@ -3,9 +3,13 @@
 	import Analytics from '$lib/components/Analytics.svelte';
 	import '../app.css';
 	import favicon from '$lib/assets/favicon.svg';
-	import '$lib/i18n';
+	import { applyDefaultLocale } from '$lib/i18n';
 
-	let { children } = $props();
+	let { children, data } = $props();
+
+	$effect(() => {
+		applyDefaultLocale(data.defaultLocale);
+	});
 
 	// ===== GEO: JSON-LD WebSite + Organization schema =====
 	// AI crawlers (ChatGPT, Perplexity, Google AI Overviews) use this

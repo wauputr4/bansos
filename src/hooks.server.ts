@@ -11,7 +11,8 @@ export const handle: Handle = async ({ event, resolve }) => {
 		(privateEnv.BANSOS_LOCAL_DEMO ?? env?.BANSOS_LOCAL_DEMO) === '1';
 	if (event.request.method === 'POST') {
 		if (event.request.headers.get('origin') !== event.url.origin) error(403, 'Origin tidak valid.');
-		if (Number(event.request.headers.get('content-length')) > 32 * 1024)
+		const maxBytes = event.url.pathname === '/api/upload' ? 2.5 * 1024 * 1024 : 32 * 1024;
+		if (Number(event.request.headers.get('content-length')) > maxBytes)
 			error(413, 'Request terlalu besar.');
 	}
 	event.locals.user = event.platform?.env.DB
@@ -33,11 +34,13 @@ export const handle: Handle = async ({ event, resolve }) => {
 		response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
 	}
 	if (
-		env?.DB ||
 		event.locals.user ||
-		/^\/(auth|admin|dashboard|contribute)(\/|$)/.test(event.url.pathname)
+		event.request.method !== 'GET' ||
+		/^\/(auth|admin|dashboard|contribute|api|go)(\/|$)/.test(event.url.pathname)
 	) {
 		response.headers.set('Cache-Control', 'private, no-store');
+	} else {
+		response.headers.set('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
 	}
 	return response;
 };

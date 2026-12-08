@@ -5,6 +5,7 @@
 	import { onMount } from 'svelte';
 	import { t, switchLocale, ALL_LANGUAGES, availableCodes, type SupportedLocale } from '$lib/i18n';
 	import { locale } from 'svelte-i18n';
+	import QuickSubmitFab from '$lib/components/QuickSubmitFab.svelte';
 	let { children } = $props();
 	type ThemeMode = 'dark' | 'light';
 
@@ -72,6 +73,7 @@
 		{ href: '/list' as const, label: $t('nav.bansos'), icon: 'fa-solid fa-list' },
 		{ href: '/contribute' as const, label: $t('nav.contribute'), icon: 'fa-solid fa-plus' },
 		{ href: '/providers' as const, label: $t('nav.providers'), icon: 'fa-solid fa-server' },
+		{ href: '/blog' as const, label: 'Blog', icon: 'fa-solid fa-newspaper' },
 		{ href: '/about' as const, label: $t('nav.about'), icon: 'fa-solid fa-circle-question' }
 	]);
 
@@ -197,15 +199,6 @@
 							><i class="fa-brands fa-github" aria-hidden="true"></i><span>Masuk</span></a
 						>{/if}
 				</div>
-				<a
-					href="https://github.com/wauputr4/bansos"
-					target="_blank"
-					rel="noopener noreferrer"
-					class="icon-btn"
-					aria-label="GitHub Repository"
-				>
-					<i class="fa-brands fa-github"></i>
-				</a>
 				<button
 					type="button"
 					class="icon-btn"
@@ -265,6 +258,8 @@
 
 	{@render children()}
 
+	<QuickSubmitFab />
+
 	<footer class="site-footer">
 		<div class="container footer-inner">
 			<div class="footer-left">
@@ -292,10 +287,6 @@
 				<span class="dot">·</span>
 				<a href="https://gitlab.com/wauputr4/bansos" target="_blank" rel="noopener noreferrer"
 					>{$t('footer.openSource')}</a
-				>
-				<span class="dot">·</span>
-				<a href="https://github.com/wauputr4/bansos" target="_blank" rel="noopener noreferrer"
-					>GitHub</a
 				>
 				<span class="dot">·</span>
 				<a

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import type { BansosItem } from '$lib/data/bansos';
+	import { t } from '$lib/i18n';
 
 	let {
 		title,
@@ -41,7 +42,7 @@
 				</button>
 			</div>
 			<a href={resolve('/list')} class="see-all"
-				>Lihat Semua <i class="fa-solid fa-arrow-right"></i></a
+				>{$t('home.ctaViewAll')} <i class="fa-solid fa-arrow-right"></i></a
 			>
 		</div>
 	</div>
@@ -59,10 +60,12 @@
 								<span class="tag-text">{tag}</span>
 							</span>
 						{/each}
-						<span class="highlight-tag views-tag">
-							<i class="fa-regular fa-eye"></i>
-							<span class="tag-text">{popularityData[item.id] || 0}</span>
-						</span>
+						{#if (popularityData[item.id] || 0) >= 5}
+							<span class="highlight-tag views-tag">
+								<i class="fa-regular fa-eye"></i>
+								<span class="tag-text">{popularityData[item.id]}</span>
+							</span>
+						{/if}
 						{#if (discussionStats[item.id]?.comments || 0) > 0}
 							<span class="highlight-tag comments-tag">
 								<i class="fa-regular fa-comment"></i>
@@ -92,7 +95,7 @@
 								}}
 								onmouseleave={() => (activeTooltip = null)}
 							>
-								<i class="fa-solid fa-infinity"></i> Selamanya
+								<i class="fa-solid fa-infinity"></i> {$t('common.forever')}
 								{#if item.validity.description}
 									<span class="tooltip-text" class:show-mobile={activeTooltip === item.id}
 										>{item.validity.description}</span
@@ -137,7 +140,7 @@
 								}}
 								onmouseleave={() => (activeTooltip = null)}
 							>
-								<i class="fa-solid fa-hourglass-half"></i> Tidak Tentu
+								<i class="fa-solid fa-hourglass-half"></i> {$t('common.uncertain')}
 								{#if item.validity.description}
 									<span class="tooltip-text" class:show-mobile={activeTooltip === item.id}
 										>{item.validity.description}</span
@@ -150,7 +153,7 @@
 				<h3 class="highlight-title">{item.title}</h3>
 				<p class="highlight-provider">{item.provider}</p>
 				<p class="highlight-description">{item.description}</p>
-				<span class="highlight-cta">Lihat Cara Klaim</span>
+				<span class="highlight-cta">{$t('common.viewClaimGuide')}</span>
 			</a>
 		{/each}
 	</div>

@@ -32,17 +32,20 @@ export const GET: RequestHandler = async ({ cookies, url }) => {
 		secure: callback.startsWith('https:'),
 		maxAge: 600
 	});
-	cookies.set(
-		'bansos_oauth_next',
-		url.searchParams.get('next') === 'contribute' ? 'contribute' : 'dashboard',
-		{
-			path: '/auth/github',
-			httpOnly: true,
-			sameSite: 'lax',
-			secure: callback.startsWith('https:'),
-			maxAge: 600
-		}
-	);
+	const rawNext = (url.searchParams.get('next') || '').trim();
+	const safeNext =
+		rawNext === 'contribute'
+			? 'contribute'
+			: rawNext.startsWith('/') && !rawNext.startsWith('//') && !rawNext.includes('\\') && rawNext.length <= 200
+				? rawNext
+				: 'dashboard';
+	cookies.set('bansos_oauth_next', safeNext, {
+		path: '/auth/github',
+		httpOnly: true,
+		sameSite: 'lax',
+		secure: callback.startsWith('https:'),
+		maxAge: 600
+	});
 	const authorizeUrl = new URL('https://github.com/login/oauth/authorize');
 	authorizeUrl.searchParams.set('client_id', clientId);
 	authorizeUrl.searchParams.set('redirect_uri', callback);
