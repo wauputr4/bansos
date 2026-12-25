@@ -16,7 +16,7 @@
   "requirements": [
     "Akun di https://std.ai.id untuk membuat API key"
   ],
-  "ctaLink": "https://deflated.xyz/cleanesia",
+  "ctaLink": "https://std.ai.id/docs",
   "tags": [
     "ai",
     "api",
@@ -27,9 +27,8 @@
   ],
   "status": "active",
   "featured": false,
-  "publishedAt": "2026-07-08",
-  "tips": "Coba endpoint contoh: https://api.deflated.xyz/api/sample?domain=encyclopedia&n=5",
-  "source": "https://deflated.xyz/cleanesia",
-  "contributorSlug": "yanstd888",
-  "url": "https://std.ai.id"
+  "publishedAt": "2026-12-26",
+  "tips": "Gunakan base URL https://std.ai.id/v1 dengan model st/deepseek-v4.1-flash-free atau st/MiniMaxAI/MiniMax-M2.7:FREE untuk mulai gratis.",
+  "source": "https://std.ai.id",
+  "contributorSlug": "yanstd888"
 }
