@@ -1,31 +1,35 @@
 {
   "id": "supertoken-free-dev-models",
-  "title": "SuperToken — Free Dev AI Models (DeepSeek V4.1 Flash & MiniMax M2.7)",
+  "title": "SuperToken — Model AI Developer Gratis (DeepSeek V4.1 Flash & MiniMax M2.7)",
   "provider": "SuperToken (std.ai.id)",
-  "description": "Akses gratis model AI developer (`st/deepseek-v4.1-flash-free` dan `st/MiniMaxAI/MiniMax-M2.7:FREE`) lewat endpoint kompatibel OpenAI & Anthropic (`https://std.ai.id/v1`), ditambah opsi top-up prabayar IDR/QRIS/USDT TRC20 tanpa kartu kredit internasional.",
+  "description": "AI API gateway buatan Indonesia yang kompatibel dengan format OpenAI dan Anthropic (https://std.ai.id/v1), menyediakan model developer gratis (st/deepseek-v4.1-flash-free dan st/MiniMaxAI/MiniMax-M2.7:FREE) serta opsi top-up prabayar IDR/QRIS/USDT TRC20 tanpa kartu kredit internasional.",
   "benefits": [
-    "Akses gratis ke 70.587+ dokumen teks Bahasa Indonesia terkurasi",
-    "Korpus multi-domain: encyclopedia, legal, dan news",
-    "Dataset tersedia terbuka di Hugging Face (ripkiiiii/cleanesia)",
-    "Endpoint publik dapat diakses tanpa API key atau signup"
+    "Akses gratis model developer st/deepseek-v4.1-flash-free dan st/MiniMaxAI/MiniMax-M2.7:FREE",
+    "Endpoint kompatibel OpenAI dan Anthropic (https://std.ai.id/v1) siap pakai di Claude Code, Cursor, dan Cline",
+    "50+ model AI lainnya tersedia dengan sistem top-up prabayar sekali bayar tanpa langganan",
+    "Mendukung pembayaran lokal IDR, QRIS, dan USDT TRC20 tanpa kartu kredit internasional"
   ],
   "validity": {
     "type": "forever",
     "description": "Layanan gratis tanpa periode promo terbatas"
   },
   "requirements": [
-    "Buka landing page Cleanesia dan pilih endpoint yang dibutuhkan"
+    "Akun di https://std.ai.id untuk membuat API key"
   ],
   "ctaLink": "https://deflated.xyz/cleanesia",
   "tags": [
-    "AI",
-    "Dataset",
-    "NLP"
+    "ai",
+    "api",
+    "llm",
+    "free-tier",
+    "indonesia",
+    "qris"
   ],
   "status": "active",
   "featured": false,
   "publishedAt": "2026-07-08",
   "tips": "Coba endpoint contoh: https://api.deflated.xyz/api/sample?domain=encyclopedia&n=5",
   "source": "https://deflated.xyz/cleanesia",
-  "contributorSlug": "yanstd888"
+  "contributorSlug": "yanstd888",
+  "url": "https://std.ai.id"
 }
