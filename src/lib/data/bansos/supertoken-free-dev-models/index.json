@@ -1,34 +1,25 @@
 {
-  "id": "supertoken-free-dev-models",
-  "title": "SuperToken — Model AI Developer Gratis (DeepSeek V4.1 Flash & MiniMax M2.7)",
-  "provider": "SuperToken (std.ai.id)",
-  "description": "AI API gateway buatan Indonesia yang kompatibel dengan format OpenAI dan Anthropic (https://std.ai.id/v1), menyediakan model developer gratis (st/deepseek-v4.1-flash-free dan st/MiniMaxAI/MiniMax-M2.7:FREE) serta opsi top-up prabayar IDR/QRIS/USDT TRC20 tanpa kartu kredit internasional.",
-  "benefits": [
-    "Akses gratis model developer st/deepseek-v4.1-flash-free dan st/MiniMaxAI/MiniMax-M2.7:FREE",
-    "Endpoint kompatibel OpenAI dan Anthropic (https://std.ai.id/v1) siap pakai di Claude Code, Cursor, dan Cline",
-    "50+ model AI lainnya tersedia dengan sistem top-up prabayar sekali bayar tanpa langganan",
-    "Mendukung pembayaran lokal IDR, QRIS, dan USDT TRC20 tanpa kartu kredit internasional"
-  ],
-  "validity": {
-    "type": "forever",
-    "description": "Layanan gratis tanpa periode promo terbatas"
-  },
-  "requirements": [
-    "Akun di https://std.ai.id untuk membuat API key"
-  ],
-  "ctaLink": "https://std.ai.id/docs",
-  "tags": [
-    "ai",
-    "api",
-    "llm",
-    "free-tier",
-    "indonesia",
-    "qris"
-  ],
-  "status": "active",
-  "featured": false,
-  "publishedAt": "2026-12-26",
-  "tips": "Gunakan base URL https://std.ai.id/v1 dengan model st/deepseek-v4.1-flash-free atau st/MiniMaxAI/MiniMax-M2.7:FREE untuk mulai gratis.",
-  "source": "https://std.ai.id",
-  "contributorSlug": "yanstd888"
+	"id": "supertoken-free-dev-models",
+	"title": "SuperToken — Model AI Developer Gratis (DeepSeek V4.1 Flash & MiniMax M2.7)",
+	"provider": "SuperToken (std.ai.id)",
+	"description": "AI API gateway buatan Indonesia yang kompatibel dengan format OpenAI dan Anthropic (https://std.ai.id/v1), menyediakan model developer gratis (st/deepseek-v4.1-flash-free dan st/MiniMaxAI/MiniMax-M2.7:FREE) serta opsi top-up prabayar IDR/QRIS/USDT TRC20 tanpa kartu kredit internasional.",
+	"benefits": [
+		"Akses gratis model developer st/deepseek-v4.1-flash-free dan st/MiniMaxAI/MiniMax-M2.7:FREE",
+		"Endpoint kompatibel OpenAI dan Anthropic (https://std.ai.id/v1) siap pakai di Claude Code, Cursor, dan Cline",
+		"50+ model AI lainnya tersedia dengan sistem top-up prabayar sekali bayar tanpa langganan",
+		"Mendukung pembayaran lokal IDR, QRIS, dan USDT TRC20 tanpa kartu kredit internasional"
+	],
+	"validity": {
+		"type": "forever",
+		"description": "Layanan gratis tanpa periode promo terbatas"
+	},
+	"requirements": ["Akun di https://std.ai.id untuk membuat API key"],
+	"ctaLink": "https://std.ai.id/docs",
+	"tags": ["ai", "api", "llm", "free-tier", "indonesia", "qris"],
+	"status": "active",
+	"featured": false,
+	"publishedAt": "2026-12-26",
+	"tips": "Gunakan base URL https://std.ai.id/v1 dengan model st/deepseek-v4.1-flash-free atau st/MiniMaxAI/MiniMax-M2.7:FREE untuk mulai gratis.",
+	"source": "https://std.ai.id",
+	"contributorSlug": "yanstd888"
 }
