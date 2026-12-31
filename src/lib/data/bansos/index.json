@@ -1062,7 +1062,7 @@
 		{
 			"id": "supertoken-free-dev-models",
 			"title": "SuperToken — Model AI Developer Gratis (DeepSeek V4.1 Flash & MiniMax M2.7)",
-			"provider": "SuperToken (std.ai.id)",
+			"provider": "SuperToken (supertoken.id)",
 			"status": "active",
 			"tags": ["ai", "api", "llm", "free-tier", "indonesia", "qris"],
 			"featured": false,
