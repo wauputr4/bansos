@@ -1,0 +1,14 @@
+{
+	"login": "yanstd888",
+	"displayName": "Muhammad Dian (YANSTD)",
+	"bio": "Indie open-source AI tools builder dari Batam, Indonesia.",
+	"title": "Indie AI Builder",
+	"skills": ["Go", "AI", "LLM Gateway", "Open Source"],
+	"links": {
+		"github": "https://github.com/yanstd888",
+		"website": "https://yanstd.dev"
+	},
+	"contributedBansos": ["supertoken-free-dev-models"],
+	"hidden": false,
+	"joinedAt": "2026-12-26"
+}
