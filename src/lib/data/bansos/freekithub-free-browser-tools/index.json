@@ -1,0 +1,33 @@
+{
+	"id": "freekithub-free-browser-tools",
+	"title": "FreeKitHub — 80 Tools Online Gratis Tanpa Upload & MCP Server",
+	"provider": "FreeKitHub",
+	"description": "FreeKitHub menyediakan 80 tools online gratis berbasis browser dalam Bahasa Indonesia (dan 18 bahasa lain) yang berjalan 100% lokal di perangkat tanpa upload file ke server. Termasuk kompresor PDF, kompresor gambar target KB, penerjemah massal JSON i18n & subtitle SRT/VTT, generator QR, diff teks, konverter JSON/CSV, serta endpoint remote MCP gratis (https://freekithub.com/mcp) untuk AI agent.",
+	"benefits": [
+		"80 tools online gratis tanpa login, tanpa watermark, dan tanpa batas harian",
+		"Pemrosesan 100% lokal di browser: file PDF, gambar, dan data tidak pernah diunggah ke server",
+		"Mendukung Bahasa Indonesia penuh: Kompres PDF (/id/pdf/pdf-compressor/), Kompres Gambar (/id/image/compressor/), dan Penerjemah Massal JSON/SRT (/id/text/batch-translator/)",
+		"Menyediakan server MCP lokal & remote gratis (https://freekithub.com/mcp) dengan 22 tools tanpa autentikasi"
+	],
+	"validity": {
+		"type": "forever",
+		"description": "Gratis permanen untuk penggunaan pribadi maupun developer; diverifikasi aktif pada 1 Januari 2027"
+	},
+	"requirements": [
+		"Browser modern (Chrome, Edge, Firefox, Safari) tanpa perlu membuat akun",
+		"Untuk endpoint MCP remote: klien MCP seperti Cursor, Claude Code, atau Claude Desktop"
+	],
+	"ctaLink": "https://freekithub.com/id/",
+	"tags": [
+		"Developer Tools",
+		"Free Tier",
+		"Gratisan",
+		"AI Tools",
+		"Productivity"
+	],
+	"status": "active",
+	"featured": false,
+	"publishedAt": "2027-01-01",
+	"source": "https://freekithub.com/id/",
+	"contributorSlug": "kithub"
+}
