@@ -10,7 +10,7 @@
 		"Menyediakan server MCP lokal & remote gratis (https://freekithub.com/mcp) dengan 22 tools tanpa autentikasi"
 	],
 	"validity": {
-		"type": "permanent",
+		"type": "forever",
 		"description": "Gratis permanen untuk penggunaan pribadi maupun developer; diverifikasi aktif pada 1 Januari 2027"
 	},
 	"requirements": [
