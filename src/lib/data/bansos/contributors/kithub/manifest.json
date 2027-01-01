@@ -1,0 +1,20 @@
+{
+	"login": "kithub",
+	"displayName": "kithub",
+	"bio": "Maintainer of FreeKitHub — privacy-first free browser tools in 19 languages",
+	"title": "Open Tool Builder",
+	"skills": [
+		"TypeScript",
+		"Web Tools",
+		"MCP"
+	],
+	"links": {
+		"github": "https://github.com/richardor",
+		"website": "https://freekithub.com/id/"
+	},
+	"contributedBansos": [
+		"freekithub-free-browser-tools"
+	],
+	"hidden": false,
+	"joinedAt": "2027-01-01"
+}

@@ -1,13 +1,19 @@
 {
-	"generatedAt": "2026-10-27",
-	"total": 129,
+	"generatedAt": "2027-01-01",
+	"total": 130,
 	"items": [
 		{
 			"id": "1412-api-github-registration",
 			"title": "1412's API — Pendaftaran GitHub Terbuka",
 			"provider": "1412's API",
 			"status": "active",
-			"tags": ["API", "AI Tools", "Developer Tools", "GitHub OAuth", "Referral"],
+			"tags": [
+				"API",
+				"AI Tools",
+				"Developer Tools",
+				"GitHub OAuth",
+				"Referral"
+			],
 			"featured": false,
 			"publishedAt": "2026-09-10",
 			"contributorSlug": "syafii-fahreza"
@@ -17,7 +23,11 @@
 			"title": "Adobe Creative Cloud Pro Rp0 | Free Trial 4 Month",
 			"provider": "Adobe",
 			"status": "active",
-			"tags": ["Cloud Services", "Free Tier", "Gratisan"],
+			"tags": [
+				"Cloud Services",
+				"Free Tier",
+				"Gratisan"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-23",
 			"contributorSlug": "ricatix"
@@ -27,7 +37,11 @@
 			"title": "Aerolink $350+ Free Credits",
 			"provider": "Aerolink",
 			"status": "expired",
-			"tags": ["AI Tools", "API", "Cloud Services"],
+			"tags": [
+				"AI Tools",
+				"API",
+				"Cloud Services"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-15",
 			"contributorSlug": "aofsnorth"
@@ -37,7 +51,13 @@
 			"title": "Aerolink Starter Free Trial",
 			"provider": "Aerolink",
 			"status": "active",
-			"tags": ["AI", "API", "Developer", "Free Trial", "Credits"],
+			"tags": [
+				"AI",
+				"API",
+				"Developer",
+				"Free Trial",
+				"Credits"
+			],
 			"featured": false,
 			"publishedAt": "2026-07-05",
 			"contributorSlug": "syafii-fahreza"
@@ -47,7 +67,12 @@
 			"title": "AgentRouter Free $150 AI Credit + $25 Daily Reward",
 			"provider": "AgentRouter",
 			"status": "expired",
-			"tags": ["AI", "AI Credits", "API", "Developer Tools"],
+			"tags": [
+				"AI",
+				"AI Credits",
+				"API",
+				"Developer Tools"
+			],
 			"featured": false,
 			"publishedAt": "2026-07-13",
 			"contributorSlug": "jovian"
@@ -57,7 +82,13 @@
 			"title": "AgentRouter Free $250 AI Credit",
 			"provider": "AgentRouter",
 			"status": "expired",
-			"tags": ["AI Tools", "AI Credits", "API", "Developer Tools", "Free Tier"],
+			"tags": [
+				"AI Tools",
+				"AI Credits",
+				"API",
+				"Developer Tools",
+				"Free Tier"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-20",
 			"contributorSlug": "jovian"
@@ -67,7 +98,13 @@
 			"title": "AgentRouter $50 New User Credit + $25 Daily Check-in",
 			"provider": "AgentRouter",
 			"status": "active",
-			"tags": ["AI", "AI Credits", "API", "Developer Tools", "Referral"],
+			"tags": [
+				"AI",
+				"AI Credits",
+				"API",
+				"Developer Tools",
+				"Referral"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-21",
 			"contributorSlug": "ikan"
@@ -77,7 +114,11 @@
 			"title": "Free $200 Credit API LLM Populer",
 			"provider": "AgentRouter",
 			"status": "expired",
-			"tags": ["AI Tools", "AI Credits", "API"],
+			"tags": [
+				"AI Tools",
+				"AI Credits",
+				"API"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-18",
 			"contributorSlug": "hamba-allah"
@@ -87,7 +128,14 @@
 			"title": "AI-Family API — Pendaftaran Terbuka dan Check-in",
 			"provider": "AI-Family",
 			"status": "active",
-			"tags": ["API", "AI Tools", "Developer Tools", "Free Tier", "Check-in", "Referral"],
+			"tags": [
+				"API",
+				"AI Tools",
+				"Developer Tools",
+				"Free Tier",
+				"Check-in",
+				"Referral"
+			],
 			"featured": false,
 			"publishedAt": "2026-09-10",
 			"contributorSlug": "syafii-fahreza"
@@ -97,7 +145,15 @@
 			"title": "AI Hub Free Plan",
 			"provider": "AI Campus Malaysia",
 			"status": "active",
-			"tags": ["AI", "API", "LLM", "Gemini", "Claude", "Developer", "Free Tier"],
+			"tags": [
+				"AI",
+				"API",
+				"LLM",
+				"Gemini",
+				"Claude",
+				"Developer",
+				"Free Tier"
+			],
 			"featured": false,
 			"publishedAt": "2026-07-11",
 			"contributorSlug": "syafii-fahreza"
@@ -107,7 +163,13 @@
 			"title": "AI Livscene — 14 Model AI Premium Gratis dengan Quota 5.1",
 			"provider": "AI Livscene",
 			"status": "expired",
-			"tags": ["AI Credits", "API", "Free Tier", "AI Tools", "No Credit Card"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"Free Tier",
+				"AI Tools",
+				"No Credit Card"
+			],
 			"featured": false,
 			"publishedAt": "2026-07-03",
 			"contributorSlug": "wauputr4"
@@ -117,7 +179,12 @@
 			"title": "AI-ROUTER — Bonus Pendaftaran & Check-in untuk API AI",
 			"provider": "AI-ROUTER",
 			"status": "active",
-			"tags": ["AI Credits", "API", "Free Tier", "Developer Tools"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"Free Tier",
+				"Developer Tools"
+			],
 			"featured": false,
 			"publishedAt": "2026-07-21",
 			"contributorSlug": "ai-router"
@@ -127,7 +194,10 @@
 			"title": "Course Gratis AI dari AI Class ASEAN",
 			"provider": "AI Class ASEAN",
 			"status": "active",
-			"tags": ["Course", "Diskon"],
+			"tags": [
+				"Course",
+				"Diskon"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-13",
 			"contributorSlug": "wildan"
@@ -137,7 +207,14 @@
 			"title": "AISure — Free AI Workspace",
 			"provider": "AISure",
 			"status": "active",
-			"tags": ["AI", "Chat", "Free Tier", "Image", "Code", "UK"],
+			"tags": [
+				"AI",
+				"Chat",
+				"Free Tier",
+				"Image",
+				"Code",
+				"UK"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-07",
 			"contributorSlug": "bahrulilmi"
@@ -147,7 +224,10 @@
 			"title": "Program Developer AMD AI",
 			"provider": "AMD",
 			"status": "active",
-			"tags": ["AI Credits", "Course"],
+			"tags": [
+				"AI Credits",
+				"Course"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-13",
 			"contributorSlug": "devers"
@@ -157,7 +237,14 @@
 			"title": "Artbloom Free $100 AI API Credit",
 			"provider": "Artbloom",
 			"status": "active",
-			"tags": ["AI Credits", "API", "AI Tools", "Free Tier", "Developer Tools", "No Credit Card"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"AI Tools",
+				"Free Tier",
+				"Developer Tools",
+				"No Credit Card"
+			],
 			"featured": false,
 			"publishedAt": "2026-09-28",
 			"contributorSlug": "rafly0078"
@@ -167,7 +254,9 @@
 			"title": "FREE 1 Year subscription ATOMESUS",
 			"provider": "ATOMESUS",
 			"status": "active",
-			"tags": ["AI"],
+			"tags": [
+				"AI"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-20",
 			"contributorSlug": "alfian57"
@@ -177,7 +266,10 @@
 			"title": "Kredit AWS Activate hingga $200.000",
 			"provider": "Amazon Web Services",
 			"status": "active",
-			"tags": ["Cloud Services", "Startup"],
+			"tags": [
+				"Cloud Services",
+				"Startup"
+			],
 			"featured": true,
 			"publishedAt": "2026-06-13",
 			"contributorSlug": "devers"
@@ -187,7 +279,12 @@
 			"title": "Program Beasiswa AWS AI Academy 2026",
 			"provider": "AWS x Dicoding",
 			"status": "active",
-			"tags": ["AI", "Cloud", "Machine Learning", "Training"],
+			"tags": [
+				"AI",
+				"Cloud",
+				"Machine Learning",
+				"Training"
+			],
 			"featured": false,
 			"publishedAt": "2026-07-06",
 			"contributorSlug": "aditech"
@@ -197,7 +294,11 @@
 			"title": "Domain .ID Rp8.100 Biznet GIO — Festival Domain Merdeka 2026",
 			"provider": "Biznet GIO",
 			"status": "active",
-			"tags": ["Domain", "domain17", "Diskon"],
+			"tags": [
+				"Domain",
+				"domain17",
+				"Diskon"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-17",
 			"contributorSlug": "wauputr4"
@@ -207,7 +308,13 @@
 			"title": "AI Router by Nara — Model AI Premium Gratis & Pay as You Go",
 			"provider": "byNara",
 			"status": "active",
-			"tags": ["AI Credits", "API", "Free Tier", "AI Tools", "No Credit Card"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"Free Tier",
+				"AI Tools",
+				"No Credit Card"
+			],
 			"featured": true,
 			"publishedAt": "2026-07-03",
 			"contributorSlug": "wauputr4"
@@ -217,7 +324,11 @@
 			"title": "Claim 7M token free",
 			"provider": "Bynara",
 			"status": "active",
-			"tags": ["AI", "AI Credits", "API"],
+			"tags": [
+				"AI",
+				"AI Credits",
+				"API"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-23",
 			"contributorSlug": "ab-codeworks"
@@ -227,7 +338,11 @@
 			"title": "Cleanesia — API Korpus Teks Bahasa Indonesia Gratis",
 			"provider": "Deflated",
 			"status": "active",
-			"tags": ["AI", "Dataset", "NLP"],
+			"tags": [
+				"AI",
+				"Dataset",
+				"NLP"
+			],
 			"featured": false,
 			"publishedAt": "2026-07-08",
 			"contributorSlug": "muhammad-rifky-firmansyah-sujana"
@@ -237,7 +352,10 @@
 			"title": "Gratis 10JT Token AI / Hari",
 			"provider": "CodeCrafters",
 			"status": "active",
-			"tags": ["AI Tools", "API"],
+			"tags": [
+				"AI Tools",
+				"API"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-17",
 			"contributorSlug": "rupadana"
@@ -247,7 +365,13 @@
 			"title": "Relay — $5 Kredit API Gratis via Verifikasi Telegram",
 			"provider": "Relay",
 			"status": "active",
-			"tags": ["AI Credits", "API", "AI Tools", "Free Tier", "Developer Tools"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"AI Tools",
+				"Free Tier",
+				"Developer Tools"
+			],
 			"featured": false,
 			"publishedAt": "2026-10-12",
 			"contributorSlug": "rafly0078"
@@ -257,7 +381,12 @@
 			"title": "Conduit AI — $500 Trial Credit & Free Model Access",
 			"provider": "Conduit",
 			"status": "active",
-			"tags": ["AI Credits", "API", "Free Tier", "AI Tools"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"Free Tier",
+				"AI Tools"
+			],
 			"featured": false,
 			"publishedAt": "2026-07-03",
 			"contributorSlug": "wauputr4"
@@ -267,7 +396,11 @@
 			"title": "CurlShot — API Screenshot Website Gratis 100 per Bulan",
 			"provider": "CurlShot",
 			"status": "active",
-			"tags": ["API", "Free Tier", "Developer Tools"],
+			"tags": [
+				"API",
+				"Free Tier",
+				"Developer Tools"
+			],
 			"featured": false,
 			"publishedAt": "2026-10-16",
 			"contributorSlug": "sergiupogor"
@@ -277,7 +410,12 @@
 			"title": "Akses API AI (OpenAI Compatible) Gratis dari Dahono Labs",
 			"provider": "Dahono Labs",
 			"status": "active",
-			"tags": ["API", "AI Tools", "AI Credits", "No Credit Card"],
+			"tags": [
+				"API",
+				"AI Tools",
+				"AI Credits",
+				"No Credit Card"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-13",
 			"contributorSlug": "dahono-labs"
@@ -287,7 +425,11 @@
 			"title": "Free Trial 3 Bulan DCloud XPlore",
 			"provider": "DCloud",
 			"status": "active",
-			"tags": ["Cloud Services", "Free Trial", "Hosting"],
+			"tags": [
+				"Cloud Services",
+				"Free Trial",
+				"Hosting"
+			],
 			"featured": false,
 			"publishedAt": "2026-09-01",
 			"contributorSlug": "rifaldo-dev"
@@ -297,7 +439,11 @@
 			"title": "DeepSeek 5M Token Gratis buat Ngoding AI",
 			"provider": "DeepSeek",
 			"status": "expired",
-			"tags": ["AI Credits", "No Credit Card", "Free Tier"],
+			"tags": [
+				"AI Credits",
+				"No Credit Card",
+				"Free Tier"
+			],
 			"featured": true,
 			"publishedAt": "2026-06-12",
 			"contributorSlug": "wauputr4"
@@ -307,7 +453,12 @@
 			"title": "DigitalOcean Hatch (Kredit Cloud hingga $100.000)",
 			"provider": "DigitalOcean",
 			"status": "active",
-			"tags": ["Cloud Services", "VPS & Server", "Startup", "AI Credits"],
+			"tags": [
+				"Cloud Services",
+				"VPS & Server",
+				"Startup",
+				"AI Credits"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-13",
 			"contributorSlug": "devers"
@@ -317,7 +468,9 @@
 			"title": "Free HOSTING | diskon.com",
 			"provider": "Diskon",
 			"status": "active",
-			"tags": ["Hosting"],
+			"tags": [
+				"Hosting"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-23",
 			"contributorSlug": "risal"
@@ -327,7 +480,11 @@
 			"title": "Promo Domain .ID Rp50.000 DomaiNesia — 17 Agustus 2026",
 			"provider": "DomaiNesia",
 			"status": "active",
-			"tags": ["Domain", "domain17", "Diskon"],
+			"tags": [
+				"Domain",
+				"domain17",
+				"Diskon"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-17",
 			"contributorSlug": "wauputr4"
@@ -337,7 +494,14 @@
 			"title": "FlushAPI — Kredit API $22.5 via Referral",
 			"provider": "FlushAPI",
 			"status": "active",
-			"tags": ["AI Credits", "API", "AI Tools", "Free Tier", "Developer Tools", "Referral"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"AI Tools",
+				"Free Tier",
+				"Developer Tools",
+				"Referral"
+			],
 			"featured": false,
 			"publishedAt": "2026-09-23",
 			"contributorSlug": "rafly0078"
@@ -347,7 +511,13 @@
 			"title": "Free $5 Credit for New OpenCode Go Users",
 			"provider": "Opencode",
 			"status": "active",
-			"tags": ["AI", "Developer Tools", "Coding", "Discount", "Referral"],
+			"tags": [
+				"AI",
+				"Developer Tools",
+				"Coding",
+				"Discount",
+				"Referral"
+			],
 			"featured": false,
 			"publishedAt": "2026-07-25",
 			"contributorSlug": "gilangpambudi"
@@ -357,7 +527,13 @@
 			"title": "Freebuff — AI Coding Agent & App Builder 100% Gratis",
 			"provider": "Freebuff",
 			"status": "active",
-			"tags": ["AI", "AI Tools", "Developer Tools", "Free Tier", "Gratisan"],
+			"tags": [
+				"AI",
+				"AI Tools",
+				"Developer Tools",
+				"Free Tier",
+				"Gratisan"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-25",
 			"contributorSlug": "mikaelaldy"
@@ -367,7 +543,13 @@
 			"title": "FreeModel.in — Gratis 1M Token API per Bulan, Semua 31 Model",
 			"provider": "FreeModel.in",
 			"status": "active",
-			"tags": ["AI Credits", "API", "AI Tools", "Free Tier", "Developer Tools"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"AI Tools",
+				"Free Tier",
+				"Developer Tools"
+			],
 			"featured": false,
 			"publishedAt": "2026-10-12",
 			"contributorSlug": "rafly0078"
@@ -377,7 +559,11 @@
 			"title": "FreeModel Invite Referral — $10 Credit per Teman Daftar",
 			"provider": "FreeModel",
 			"status": "active",
-			"tags": ["AI Credits", "API", "Free Tier"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"Free Tier"
+			],
 			"featured": true,
 			"publishedAt": "2026-07-01",
 			"contributorSlug": "wauputr4"
@@ -387,7 +573,11 @@
 			"title": "FreeModel Pro Plan – Bonus $10 Referral",
 			"provider": "FreeModel",
 			"status": "expired",
-			"tags": ["AI Credits", "Gratisan", "AI"],
+			"tags": [
+				"AI Credits",
+				"Gratisan",
+				"AI"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-24",
 			"contributorSlug": "ikan"
@@ -415,7 +605,12 @@
 			"title": "FuturePPO Free Credits",
 			"provider": "FuturePPO",
 			"status": "active",
-			"tags": ["AI", "API", "LLM", "Free Tier"],
+			"tags": [
+				"AI",
+				"API",
+				"LLM",
+				"Free Tier"
+			],
 			"featured": false,
 			"publishedAt": "2026-07-13",
 			"contributorSlug": "syafii-fahreza"
@@ -425,7 +620,10 @@
 			"title": "Gemini Plus 3 Bulan via Bima+",
 			"provider": "Bima3",
 			"status": "active",
-			"tags": ["AI Credits", "AI Tools"],
+			"tags": [
+				"AI Credits",
+				"AI Tools"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-17",
 			"contributorSlug": "wauputr4"
@@ -435,7 +633,13 @@
 			"title": "God Router Free $50 AI Credit + $30 Bonus Referral",
 			"provider": "God Router",
 			"status": "expired",
-			"tags": ["AI Credits", "API", "AI Tools", "Free Tier", "Developer Tools"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"AI Tools",
+				"Free Tier",
+				"Developer Tools"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-18",
 			"contributorSlug": "syafii-fahreza"
@@ -445,7 +649,10 @@
 			"title": "Google AI Pro Gratis 4 Bulan",
 			"provider": "Google",
 			"status": "active",
-			"tags": ["AI Tools", "Cloud Services"],
+			"tags": [
+				"AI Tools",
+				"Cloud Services"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-16",
 			"contributorSlug": "akbar"
@@ -455,7 +662,12 @@
 			"title": "Google Gemini Paket Mahasiswa 1 Tahun Tanpa Biaya",
 			"provider": "Google",
 			"status": "active",
-			"tags": ["AI", "Cloud Services", "Gratisan", "Mahasiswa"],
+			"tags": [
+				"AI",
+				"Cloud Services",
+				"Gratisan",
+				"Mahasiswa"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-22",
 			"contributorSlug": "rifaldo-dev"
@@ -465,7 +677,11 @@
 			"title": "Program Google for Startups Cloud",
 			"provider": "Google Cloud",
 			"status": "active",
-			"tags": ["Cloud Services", "AI Credits", "Startup"],
+			"tags": [
+				"Cloud Services",
+				"AI Credits",
+				"Startup"
+			],
 			"featured": true,
 			"publishedAt": "2026-06-13",
 			"contributorSlug": "devers"
@@ -475,7 +691,13 @@
 			"title": "GoRouter Free $75 AI Credit",
 			"provider": "GoRouter",
 			"status": "active",
-			"tags": ["AI Credits", "API", "AI Tools", "Free Tier", "Developer Tools"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"AI Tools",
+				"Free Tier",
+				"Developer Tools"
+			],
 			"featured": false,
 			"publishedAt": "2026-07-29",
 			"contributorSlug": "rafly0078"
@@ -485,7 +707,11 @@
 			"title": "Gratis 6,6 Ribu Kredit Agen AI di Gumloop (Tersedia Model Populer)",
 			"provider": "Gumloop",
 			"status": "active",
-			"tags": ["AI", "AI Credits", "Gratisan"],
+			"tags": [
+				"AI",
+				"AI Credits",
+				"Gratisan"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-20",
 			"contributorSlug": "brian"
@@ -495,7 +721,13 @@
 			"title": "GuRouter Free $0.2 Credit + Model Gratis $0",
 			"provider": "GuRouter",
 			"status": "active",
-			"tags": ["AI Credits", "API", "AI Tools", "Free Tier", "Developer Tools"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"AI Tools",
+				"Free Tier",
+				"Developer Tools"
+			],
 			"featured": false,
 			"publishedAt": "2026-09-19",
 			"contributorSlug": "rafly0078"
@@ -505,7 +737,13 @@
 			"title": "hcnsec Free ¥30K API Credit",
 			"provider": "hcnsec",
 			"status": "active",
-			"tags": ["AI Credits", "API", "AI Tools", "Free Tier", "Developer Tools"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"AI Tools",
+				"Free Tier",
+				"Developer Tools"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-09",
 			"contributorSlug": "rafly0078"
@@ -515,7 +753,12 @@
 			"title": "Promo Domain .ID Rp45.000 & Hosting Helipod — 17 Agustus 2026",
 			"provider": "Helipod",
 			"status": "active",
-			"tags": ["Domain", "domain17", "Hosting", "Cloud"],
+			"tags": [
+				"Domain",
+				"domain17",
+				"Hosting",
+				"Cloud"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-17",
 			"contributorSlug": "wauputr4"
@@ -525,7 +768,13 @@
 			"title": "Huige Relay Free 100 API Calls + 50 Bonus Referral",
 			"provider": "Huige Relay (辉哥中转公益站)",
 			"status": "active",
-			"tags": ["AI Credits", "API", "Free Tier", "AI Tools", "Developer Tools"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"Free Tier",
+				"AI Tools",
+				"Developer Tools"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-19",
 			"contributorSlug": "syafii-fahreza"
@@ -535,7 +784,12 @@
 			"title": "Bonus Saldo Cloud VPS Rp100.000 IDCloudHost untuk AI Agent",
 			"provider": "IDCloudHost",
 			"status": "active",
-			"tags": ["Cloud Services", "Cloud VPS", "Credits", "AI"],
+			"tags": [
+				"Cloud Services",
+				"Cloud VPS",
+				"Credits",
+				"AI"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-17",
 			"contributorSlug": "wauputr4"
@@ -545,7 +799,11 @@
 			"title": "Promo Domain .ID Rp50.000 IDCloudHost — 17 Agustus 2026",
 			"provider": "IDCloudHost",
 			"status": "active",
-			"tags": ["Domain", "domain17", "Diskon"],
+			"tags": [
+				"Domain",
+				"domain17",
+				"Diskon"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-17",
 			"contributorSlug": "wauputr4"
@@ -555,7 +813,10 @@
 			"title": "Klaim Domain Gratis .MY.ID / .WEB.ID / .BIZ.ID — 1 Tahun!",
 			"provider": "IDwebhost",
 			"status": "active",
-			"tags": ["Domain", "Diskon"],
+			"tags": [
+				"Domain",
+				"Diskon"
+			],
 			"featured": false,
 			"publishedAt": "2026-07-03",
 			"contributorSlug": "wauputr4"
@@ -565,7 +826,10 @@
 			"title": "Domain Gratis 1 Tahun di IDwebhost (pakai kupon)",
 			"provider": "IDwebhost",
 			"status": "expired",
-			"tags": ["Domain", "Diskon"],
+			"tags": [
+				"Domain",
+				"Diskon"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-13",
 			"contributorSlug": "aziz-budi-satrio"
@@ -575,7 +839,11 @@
 			"title": "Flash Sale Domain .ID Rp50.000 dari IDwebhost — 17 Agustus 2026",
 			"provider": "IDwebhost",
 			"status": "active",
-			"tags": ["Domain", "domain17", "Diskon"],
+			"tags": [
+				"Domain",
+				"domain17",
+				"Diskon"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-17",
 			"contributorSlug": "wauputr4"
@@ -585,7 +853,11 @@
 			"title": "10M Free Token Inception Platform",
 			"provider": "Inception",
 			"status": "active",
-			"tags": ["AI Credits", "API", "Free Tier"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"Free Tier"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-12",
 			"contributorSlug": "wauputr4"
@@ -595,7 +867,11 @@
 			"title": "DeepSeek V4 Flash Gratis di InferX",
 			"provider": "InferX",
 			"status": "active",
-			"tags": ["AI", "API", "Free Tier"],
+			"tags": [
+				"AI",
+				"API",
+				"Free Tier"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-08",
 			"contributorSlug": "renyx"
@@ -605,7 +881,10 @@
 			"title": "Promo Domain .ID Rp100.000 Jagoan Hosting — HUT PANDI 2026",
 			"provider": "Jagoan Hosting",
 			"status": "active",
-			"tags": ["Domain", "Diskon"],
+			"tags": [
+				"Domain",
+				"Diskon"
+			],
 			"featured": false,
 			"publishedAt": "2026-09-15",
 			"contributorSlug": "wauputr4"
@@ -615,7 +894,10 @@
 			"title": "Flash Sale Domain .ID Rp50.000 Jagoan Hosting — HUT PANDI 2026",
 			"provider": "Jagoan Hosting",
 			"status": "upcoming",
-			"tags": ["Domain", "Diskon"],
+			"tags": [
+				"Domain",
+				"Diskon"
+			],
 			"featured": false,
 			"publishedAt": "2026-09-20",
 			"contributorSlug": "wauputr4"
@@ -625,7 +907,11 @@
 			"title": "Promo Domain .ID Rp50.000 + Gratis .MY.ID dari Jagoan Hosting — 17 Agustus 2026",
 			"provider": "Jagoan Hosting",
 			"status": "active",
-			"tags": ["Domain", "domain17", "Diskon"],
+			"tags": [
+				"Domain",
+				"domain17",
+				"Diskon"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-17",
 			"contributorSlug": "wauputr4"
@@ -635,7 +921,10 @@
 			"title": "Promo Domain .WEB.ID Gratis dari Jagoan Hosting",
 			"provider": "Jagoan Hosting",
 			"status": "active",
-			"tags": ["Domain", "Gratisan"],
+			"tags": [
+				"Domain",
+				"Gratisan"
+			],
 			"featured": false,
 			"publishedAt": "2026-10-12",
 			"contributorSlug": "wauputr4"
@@ -645,7 +934,9 @@
 			"title": "Domain .WEB.ID GRATIS 1 Tahun | Jagoan Hosting",
 			"provider": "Jagoan Hosting",
 			"status": "expired",
-			"tags": ["Domain"],
+			"tags": [
+				"Domain"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-23",
 			"contributorSlug": "risal"
@@ -655,7 +946,10 @@
 			"title": "Promo Domain .MY.ID Gratis dari Jagoan Hosting",
 			"provider": "Jagoan Hosting",
 			"status": "active",
-			"tags": ["Domain", "Diskon"],
+			"tags": [
+				"Domain",
+				"Diskon"
+			],
 			"featured": true,
 			"publishedAt": "2026-06-25",
 			"contributorSlug": "wauputr4"
@@ -665,7 +959,10 @@
 			"title": "Promo Exclusive Diskon Hosting JagoanHosting",
 			"provider": "Jagoan Hosting",
 			"status": "active",
-			"tags": ["Hosting", "Diskon"],
+			"tags": [
+				"Hosting",
+				"Diskon"
+			],
 			"featured": true,
 			"publishedAt": "2026-06-30",
 			"contributorSlug": "wauputr4"
@@ -675,7 +972,11 @@
 			"title": "Promo Exclusive Jagoan Hosting 25%",
 			"provider": "Jagoan Hosting",
 			"status": "active",
-			"tags": ["VPS", "Diskon", "Hosting"],
+			"tags": [
+				"VPS",
+				"Diskon",
+				"Hosting"
+			],
 			"featured": true,
 			"publishedAt": "2026-07-11",
 			"contributorSlug": "wauputr4"
@@ -685,7 +986,13 @@
 			"title": "JetBrains Student Pack — Semua IDE Gratis untuk Pelajar",
 			"provider": "JetBrains",
 			"status": "active",
-			"tags": ["Developer Tools", "IDEs", "Free Tier", "Student", "Education"],
+			"tags": [
+				"Developer Tools",
+				"IDEs",
+				"Free Tier",
+				"Student",
+				"Education"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-05",
 			"contributorSlug": "wenn-id"
@@ -695,7 +1002,14 @@
 			"title": "JustDoWork Free $50 AI Credit + Check-in Harian",
 			"provider": "JustDoWork",
 			"status": "active",
-			"tags": ["AI Credits", "API", "AI Tools", "Free Tier", "Developer Tools", "Referral"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"AI Tools",
+				"Free Tier",
+				"Developer Tools",
+				"Referral"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-19",
 			"contributorSlug": "syafii-fahreza"
@@ -705,7 +1019,12 @@
 			"title": "Kie.ai Free Credit & API Lebih Murah buat AI Builder",
 			"provider": "Kie.ai",
 			"status": "active",
-			"tags": ["AI Credits", "API", "AI Tools", "Diskon"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"AI Tools",
+				"Diskon"
+			],
 			"featured": true,
 			"publishedAt": "2026-06-13",
 			"contributorSlug": "pena-digital"
@@ -715,7 +1034,10 @@
 			"title": "Kimchi.dev $50/Bulan Serverless AI Credit",
 			"provider": "Kimchi.dev",
 			"status": "active",
-			"tags": ["AI Credits", "No Credit Card"],
+			"tags": [
+				"AI Credits",
+				"No Credit Card"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-12",
 			"contributorSlug": "devers"
@@ -725,7 +1047,14 @@
 			"title": "Kira AI — 50.000 Token Gratis untuk Anggota Baru",
 			"provider": "Kira AI",
 			"status": "active",
-			"tags": ["AI Credits", "API", "AI Tools", "Free Tier", "Developer Tools", "Referral"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"AI Tools",
+				"Free Tier",
+				"Developer Tools",
+				"Referral"
+			],
 			"featured": false,
 			"publishedAt": "2026-09-10",
 			"contributorSlug": "syafii-fahreza"
@@ -735,7 +1064,14 @@
 			"title": "KKtoken AI Free $75 Credit + $25 Bonus Referral",
 			"provider": "KKtoken AI",
 			"status": "active",
-			"tags": ["AI Credits", "API", "AI Tools", "Free Tier", "Developer Tools", "Referral"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"AI Tools",
+				"Free Tier",
+				"Developer Tools",
+				"Referral"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-28",
 			"contributorSlug": "syafii-fahreza"
@@ -745,7 +1081,13 @@
 			"title": "Liminality API - Check-in Harian Gratis dan Akses API OpenAI-Compatible",
 			"provider": "Liminality",
 			"status": "active",
-			"tags": ["AI Credits", "API", "AI Tools", "Free Tier", "Developer Tools"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"AI Tools",
+				"Free Tier",
+				"Developer Tools"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-24",
 			"contributorSlug": "rafly0078"
@@ -755,7 +1097,11 @@
 			"title": "Lovable Pro Plan Gratis 100 Kredit - AI Web App Builder",
 			"provider": "Lovable",
 			"status": "expired",
-			"tags": ["AI Tools", "Developer Tools", "Free Tier"],
+			"tags": [
+				"AI Tools",
+				"Developer Tools",
+				"Free Tier"
+			],
 			"featured": false,
 			"publishedAt": "2026-07-01",
 			"contributorSlug": "devers"
@@ -765,7 +1111,10 @@
 			"title": "CLAUDE opus 4.8 1tahun 500k",
 			"provider": "Merlin AI",
 			"status": "active",
-			"tags": ["Diskon", "AI"],
+			"tags": [
+				"Diskon",
+				"AI"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-25",
 			"contributorSlug": "priyambodo"
@@ -775,7 +1124,12 @@
 			"title": "Gratis 1 Bulan Pro Plan Merlin AI",
 			"provider": "Merlin AI",
 			"status": "expired",
-			"tags": ["AI", "Promo", "Credit Card Required", "Gratisan"],
+			"tags": [
+				"AI",
+				"Promo",
+				"Credit Card Required",
+				"Gratisan"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-21",
 			"contributorSlug": "devers"
@@ -785,7 +1139,13 @@
 			"title": "MiaRouter Free $20 AI Credit",
 			"provider": "MiaRouter",
 			"status": "active",
-			"tags": ["AI Credits", "API", "AI Tools", "Free Tier", "Developer Tools"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"AI Tools",
+				"Free Tier",
+				"Developer Tools"
+			],
 			"featured": false,
 			"publishedAt": "2026-09-27",
 			"contributorSlug": "rafly0078"
@@ -795,7 +1155,10 @@
 			"title": "Microsoft for Startups Founders Hub (Kredit Azure hingga $150.000)",
 			"provider": "Microsoft",
 			"status": "active",
-			"tags": ["Cloud Services", "Startup"],
+			"tags": [
+				"Cloud Services",
+				"Startup"
+			],
 			"featured": true,
 			"publishedAt": "2026-06-13",
 			"contributorSlug": "devers"
@@ -805,7 +1168,11 @@
 			"title": "Free Mimo Plan di NanaAI",
 			"provider": "NanaAI",
 			"status": "active",
-			"tags": ["AI tools", "Dev Tools", "AI Provider"],
+			"tags": [
+				"AI tools",
+				"Dev Tools",
+				"AI Provider"
+			],
 			"featured": false,
 			"publishedAt": "2026-07-06",
 			"contributorSlug": "mugi-wiguna"
@@ -815,7 +1182,12 @@
 			"title": "MODELOC Invite — 100k Compute (≈ $10) untuk Akun Baru",
 			"provider": "MODELOC",
 			"status": "active",
-			"tags": ["AI Credits", "API", "LLM", "Referral"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"LLM",
+				"Referral"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-14",
 			"contributorSlug": "rafly0078"
@@ -825,7 +1197,12 @@
 			"title": "ModelSet Free $1 AI API Credit",
 			"provider": "ModelSet",
 			"status": "active",
-			"tags": ["AI API", "Claude", "LLM", "Free Tier"],
+			"tags": [
+				"AI API",
+				"Claude",
+				"LLM",
+				"Free Tier"
+			],
 			"featured": false,
 			"publishedAt": "2026-07-23",
 			"contributorSlug": "syafii-fahreza"
@@ -835,7 +1212,10 @@
 			"title": "Kredit MongoDB Atlas untuk Startup",
 			"provider": "MongoDB",
 			"status": "active",
-			"tags": ["Cloud Services", "Startup"],
+			"tags": [
+				"Cloud Services",
+				"Startup"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-13",
 			"contributorSlug": "devers"
@@ -845,7 +1225,12 @@
 			"title": "Moyuu Relay API Multi-Model Murah",
 			"provider": "Moyuu",
 			"status": "active",
-			"tags": ["AI Credits", "API", "AI Tools", "Developer Tools"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"AI Tools",
+				"Developer Tools"
+			],
 			"featured": false,
 			"publishedAt": "2026-10-25",
 			"contributorSlug": "rafly0078"
@@ -855,7 +1240,11 @@
 			"title": "Trial Gratis 30 Hari Hosting Namecheap",
 			"provider": "Namecheap",
 			"status": "active",
-			"tags": ["Hosting", "Free Tier", "VPS & Server"],
+			"tags": [
+				"Hosting",
+				"Free Tier",
+				"VPS & Server"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-13",
 			"contributorSlug": "devers"
@@ -865,7 +1254,11 @@
 			"title": "Namecheap VPS Hosting dengan Harga Mulai 3.88$/Bulan",
 			"provider": "Namecheap",
 			"status": "active",
-			"tags": ["VPS & Server", "Hosting", "Free Tier"],
+			"tags": [
+				"VPS & Server",
+				"Hosting",
+				"Free Tier"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-13",
 			"contributorSlug": "wauputr4"
@@ -875,7 +1268,10 @@
 			"title": "Promo Domain .DEV & .APP Gratis dari Name.com",
 			"provider": "Name.com",
 			"status": "expired",
-			"tags": ["Domain", "No Credit Card"],
+			"tags": [
+				"Domain",
+				"No Credit Card"
+			],
 			"featured": true,
 			"publishedAt": "2026-06-11",
 			"contributorSlug": "wauputr4"
@@ -904,7 +1300,11 @@
 			"title": "NobleHost - Web Hosting Gratis",
 			"provider": "NobleHost",
 			"status": "active",
-			"tags": ["Hosting", "Domain", "Cloud Services"],
+			"tags": [
+				"Hosting",
+				"Domain",
+				"Cloud Services"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-27",
 			"contributorSlug": "noblehost"
@@ -914,7 +1314,9 @@
 			"title": "Notion AI Unlimited 1 Bulan",
 			"provider": "Notion",
 			"status": "active",
-			"tags": ["AI Tools"],
+			"tags": [
+				"AI Tools"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-15",
 			"contributorSlug": "rizkysiregar23"
@@ -924,7 +1326,11 @@
 			"title": "Kredit API Gratis $5 Saat Daftar di Odyssey",
 			"provider": "Odyssey",
 			"status": "active",
-			"tags": ["AI Credits", "API", "LLM"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"LLM"
+			],
 			"featured": false,
 			"publishedAt": "2026-09-15",
 			"contributorSlug": "rafly0078"
@@ -934,7 +1340,12 @@
 			"title": "Free $5 Credit in Opencode GO - Referral links",
 			"provider": "Opencode Go",
 			"status": "expired",
-			"tags": ["AI Credits", "AI", "API", "Promo"],
+			"tags": [
+				"AI Credits",
+				"AI",
+				"API",
+				"Promo"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-24",
 			"contributorSlug": "qrocket-lab"
@@ -944,7 +1355,11 @@
 			"title": "Akses Gratis Model AI DeepSeek-V4-Flash di OpenModel",
 			"provider": "OpenModel",
 			"status": "active",
-			"tags": ["AI", "AI Credits", "Gratisan"],
+			"tags": [
+				"AI",
+				"AI Credits",
+				"Gratisan"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-21",
 			"contributorSlug": "devers"
@@ -954,7 +1369,10 @@
 			"title": "FREE AKSES model deepseek-v4-flash - OpenModel.ai",
 			"provider": "OpenModel",
 			"status": "active",
-			"tags": ["AI Credits", "API"],
+			"tags": [
+				"AI Credits",
+				"API"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-23",
 			"contributorSlug": "syafrie-yunizar"
@@ -964,7 +1382,10 @@
 			"title": "PROMO MENYAMBUT KEMERDEKAAN: Domain .MY.ID, .BIZ.ID, dan .WEB.ID Rp2.000",
 			"provider": "SITEQU Digital Indonesia",
 			"status": "active",
-			"tags": ["Domain", "Diskon"],
+			"tags": [
+				"Domain",
+				"Diskon"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-02",
 			"contributorSlug": "sitequ-digital-indonesia"
@@ -974,7 +1395,14 @@
 			"title": "QianXing AI Free $2 API Credit + Check-in Harian",
 			"provider": "QianXing AI",
 			"status": "active",
-			"tags": ["AI Credits", "API", "AI Tools", "Free Tier", "Developer Tools", "No Credit Card"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"AI Tools",
+				"Free Tier",
+				"Developer Tools",
+				"No Credit Card"
+			],
 			"featured": false,
 			"publishedAt": "2026-09-19",
 			"contributorSlug": "rafly0078"
@@ -984,7 +1412,10 @@
 			"title": "Qoder Qwen3.8-Max — 800–2.000 Panggilan Gratis",
 			"provider": "Qoder",
 			"status": "active",
-			"tags": ["AI", "AI Credits"],
+			"tags": [
+				"AI",
+				"AI Credits"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-08",
 			"contributorSlug": "renyx"
@@ -994,7 +1425,9 @@
 			"title": "200 Panggilan Model Qwen3.7-Max Gratis per Hari di Qoder",
 			"provider": "Qoder",
 			"status": "expired",
-			"tags": ["AI Credits"],
+			"tags": [
+				"AI Credits"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-15",
 			"contributorSlug": "devers"
@@ -1004,7 +1437,11 @@
 			"title": "Free domain .XYZ",
 			"provider": "Rumahweb",
 			"status": "active",
-			"tags": ["Domain", "Free Tier", "Diskon"],
+			"tags": [
+				"Domain",
+				"Free Tier",
+				"Diskon"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-18",
 			"contributorSlug": "rey"
@@ -1014,7 +1451,13 @@
 			"title": "SeekAi Free $200 AI Credit",
 			"provider": "SeekAi",
 			"status": "active",
-			"tags": ["AI Credits", "API", "AI Tools", "Free Tier", "Developer Tools"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"AI Tools",
+				"Free Tier",
+				"Developer Tools"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-02",
 			"contributorSlug": "syafii-fahreza"
@@ -1024,7 +1467,11 @@
 			"title": "Akses Gratis Model AI Xiaomi Mimo via ServerNusa",
 			"provider": "ServerNusa",
 			"status": "active",
-			"tags": ["AI", "AI Credits", "Gratisan"],
+			"tags": [
+				"AI",
+				"AI Credits",
+				"Gratisan"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-21",
 			"contributorSlug": "devers"
@@ -1034,7 +1481,14 @@
 			"title": "StarBridge Free ¥24 API Credit + Check-in Harian",
 			"provider": "StarBridge",
 			"status": "active",
-			"tags": ["AI Credits", "API", "AI Tools", "Free Tier", "Developer Tools", "No Credit Card"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"AI Tools",
+				"Free Tier",
+				"Developer Tools",
+				"No Credit Card"
+			],
 			"featured": false,
 			"publishedAt": "2026-09-19",
 			"contributorSlug": "rafly0078"
@@ -1044,7 +1498,12 @@
 			"title": "Subdomain Gratis Permanen untuk Developer & Pelajar dari DigitalPlat",
 			"provider": "DigitalPlat Foundation",
 			"status": "active",
-			"tags": ["Domain", "API", "Free Tier", "Developer Tools"],
+			"tags": [
+				"Domain",
+				"API",
+				"Free Tier",
+				"Developer Tools"
+			],
 			"featured": true,
 			"publishedAt": "2026-06-17",
 			"contributorSlug": "faza-iman-imron"
@@ -1054,7 +1513,10 @@
 			"title": "Promo Domain Rp 1/Tahun dari Sumopod",
 			"provider": "Sumopod",
 			"status": "active",
-			"tags": ["Domain", "Diskon"],
+			"tags": [
+				"Domain",
+				"Diskon"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-17",
 			"contributorSlug": "devers"
@@ -1064,7 +1526,13 @@
 			"title": "TaBiAI Free API Credit",
 			"provider": "TaBiAI",
 			"status": "active",
-			"tags": ["AI Credits", "API", "AI Tools", "Free Tier", "Developer Tools"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"AI Tools",
+				"Free Tier",
+				"Developer Tools"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-09",
 			"contributorSlug": "rafly0078"
@@ -1074,7 +1542,12 @@
 			"title": "Tencent Cloud Free Tier (Trial Gratis 30+ Produk)",
 			"provider": "Tencent Cloud",
 			"status": "active",
-			"tags": ["Cloud Services", "Free Tier", "VPS & Server", "Hosting"],
+			"tags": [
+				"Cloud Services",
+				"Free Tier",
+				"VPS & Server",
+				"Hosting"
+			],
 			"featured": false,
 			"publishedAt": "2026-07-22",
 			"contributorSlug": "superftch"
@@ -1084,7 +1557,11 @@
 			"title": "TokenFaucet Daily Free LLM API Tokens",
 			"provider": "TokenFaucet",
 			"status": "active",
-			"tags": ["AI API", "LLM", "Free Tier"],
+			"tags": [
+				"AI API",
+				"LLM",
+				"Free Tier"
+			],
 			"featured": false,
 			"publishedAt": "2026-07-16",
 			"contributorSlug": "syafii-fahreza"
@@ -1094,7 +1571,13 @@
 			"title": "TokenForge Free Beta - Kredit Promosi dan Akses GLM-5.2 & Grok 4.5",
 			"provider": "TokenForge",
 			"status": "active",
-			"tags": ["AI Credits", "API", "AI Tools", "Free Tier", "Developer Tools"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"AI Tools",
+				"Free Tier",
+				"Developer Tools"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-24",
 			"contributorSlug": "rafly0078"
@@ -1104,7 +1587,11 @@
 			"title": "TokenGO API Inference Free $5 Credits",
 			"provider": "TokenGO",
 			"status": "active",
-			"tags": ["AI API", "LLM", "Free Tier"],
+			"tags": [
+				"AI API",
+				"LLM",
+				"Free Tier"
+			],
 			"featured": false,
 			"publishedAt": "2026-07-15",
 			"contributorSlug": "zulhanf"
@@ -1114,7 +1601,13 @@
 			"title": "Token Harbor Free $5 Credit + Model AI Gratis",
 			"provider": "Token Harbor",
 			"status": "active",
-			"tags": ["AI Credits", "API", "AI Tools", "Free Tier", "Developer Tools"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"AI Tools",
+				"Free Tier",
+				"Developer Tools"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-09",
 			"contributorSlug": "syafii-fahreza"
@@ -1124,7 +1617,9 @@
 			"title": "Akses API Model MiniMax-M3 Gratis di TokenRouter",
 			"provider": "TokenRouter",
 			"status": "active",
-			"tags": ["AI Credits"],
+			"tags": [
+				"AI Credits"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-14",
 			"contributorSlug": "devers"
@@ -1134,7 +1629,10 @@
 			"title": "Free Credits TokenRouter buat Jajan Model AI",
 			"provider": "TokenRouter",
 			"status": "active",
-			"tags": ["AI Credits", "Diskon"],
+			"tags": [
+				"AI Credits",
+				"Diskon"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-11",
 			"contributorSlug": "mikacend"
@@ -1144,7 +1642,9 @@
 			"title": "Free stream Fifa World Cup 2026 No Iklan",
 			"provider": "Tvstreamindonesia",
 			"status": "expired",
-			"tags": ["Free Tier"],
+			"tags": [
+				"Free Tier"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-18",
 			"contributorSlug": "bang-joe"
@@ -1154,7 +1654,12 @@
 			"title": "UpCloud Free Trial hingga 30 Hari + $500",
 			"provider": "UpCloud",
 			"status": "active",
-			"tags": ["Cloud", "Hosting", "Free Trial", "Developer Tools"],
+			"tags": [
+				"Cloud",
+				"Hosting",
+				"Free Trial",
+				"Developer Tools"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-03",
 			"contributorSlug": "wauputr4"
@@ -1164,7 +1669,13 @@
 			"title": "v0 (Vercel) - AI Credits hingga $200",
 			"provider": "v0 (Vercel)",
 			"status": "active",
-			"tags": ["AI", "AI Tools", "Developer Tools", "Free Tier", "No Credit Card"],
+			"tags": [
+				"AI",
+				"AI Tools",
+				"Developer Tools",
+				"Free Tier",
+				"No Credit Card"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-27",
 			"contributorSlug": "juan"
@@ -1174,7 +1685,12 @@
 			"title": "VSLLM Daily Check-in Rewards",
 			"provider": "VSLLM",
 			"status": "active",
-			"tags": ["AI", "AI API", "LLM", "Daily Reward"],
+			"tags": [
+				"AI",
+				"AI API",
+				"LLM",
+				"Daily Reward"
+			],
 			"featured": false,
 			"publishedAt": "2026-07-23",
 			"contributorSlug": "syafii-fahreza"
@@ -1184,7 +1700,13 @@
 			"title": "Vyce AI Free $40 Credit + $10 Bonus Referral",
 			"provider": "Vyce AI",
 			"status": "active",
-			"tags": ["AI Credits", "API", "AI Tools", "Free Tier", "Developer Tools"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"AI Tools",
+				"Free Tier",
+				"Developer Tools"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-02",
 			"contributorSlug": "syafii-fahreza"
@@ -1194,7 +1716,12 @@
 			"title": "Vyce Cloud Free VPS",
 			"provider": "vyce.cloud",
 			"status": "expired",
-			"tags": ["Cloud", "Free Tier", "Developer Tools", "VPS"],
+			"tags": [
+				"Cloud",
+				"Free Tier",
+				"Developer Tools",
+				"VPS"
+			],
 			"featured": false,
 			"publishedAt": "2026-10-06",
 			"contributorSlug": "rafly0078"
@@ -1204,7 +1731,11 @@
 			"title": "Wasmer Pro 3 Bulan Tanpa Kartu Kredit",
 			"provider": "Wasmer",
 			"status": "active",
-			"tags": ["Cloud Services", "Hosting", "Gratisan"],
+			"tags": [
+				"Cloud Services",
+				"Hosting",
+				"Gratisan"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-22",
 			"contributorSlug": "rifaldo-dev"
@@ -1214,7 +1745,13 @@
 			"title": "Wave AI Paket Starter Promo Oktober 2026",
 			"provider": "defyma.com",
 			"status": "active",
-			"tags": ["AI", "WhatsApp", "Automation", "Customer Support", "Diskon"],
+			"tags": [
+				"AI",
+				"WhatsApp",
+				"Automation",
+				"Customer Support",
+				"Diskon"
+			],
 			"featured": false,
 			"publishedAt": "2026-10-10",
 			"contributorSlug": "defyma"
@@ -1224,7 +1761,10 @@
 			"title": "Kredit Gratis Uji Coba xAI Grok API",
 			"provider": "xAI",
 			"status": "active",
-			"tags": ["AI Credits", "API"],
+			"tags": [
+				"AI Credits",
+				"API"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-13",
 			"contributorSlug": "devers"
@@ -1234,7 +1774,10 @@
 			"title": "Xiaomi MiMo API Key Gratis — $2 Kredit + Diskon 10%",
 			"provider": "Xiaomi MiMo",
 			"status": "active",
-			"tags": ["AI Credits", "API"],
+			"tags": [
+				"AI Credits",
+				"API"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-08",
 			"contributorSlug": "renyx"
@@ -1244,7 +1787,9 @@
 			"title": "Xiaomi Mimo Gratis $2",
 			"provider": "Xiaomi Mimo",
 			"status": "expired",
-			"tags": ["AI Credits"],
+			"tags": [
+				"AI Credits"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-17",
 			"contributorSlug": "akbar"
@@ -1254,7 +1799,11 @@
 			"title": "xKiro Pro Gratis 7 Hari — API AI Multi-Model",
 			"provider": "xKiro",
 			"status": "active",
-			"tags": ["AI", "API", "Free Trial"],
+			"tags": [
+				"AI",
+				"API",
+				"Free Trial"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-08",
 			"contributorSlug": "renyx"
@@ -1264,7 +1813,10 @@
 			"title": "GLM-5.2 Gratis 5 Hari di ZCode",
 			"provider": "Z.ai",
 			"status": "active",
-			"tags": ["AI Tools", "Developer Tools"],
+			"tags": [
+				"AI Tools",
+				"Developer Tools"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-14",
 			"contributorSlug": "aofsnorth"
@@ -1274,7 +1826,11 @@
 			"title": "Promo Domain .ID Zenhosta Rp50.000 — Merdeka 2026",
 			"provider": "Zenhosta",
 			"status": "active",
-			"tags": ["Domain", "domain17", "Diskon"],
+			"tags": [
+				"Domain",
+				"domain17",
+				"Diskon"
+			],
 			"featured": false,
 			"publishedAt": "2026-08-17",
 			"contributorSlug": "wauputr4"
@@ -1284,7 +1840,11 @@
 			"title": "Gratis Domain 1 Tahun Walau Order Hosting 1 Bulan",
 			"provider": "Zenhosta",
 			"status": "active",
-			"tags": ["Hosting", "Domain", "Cloud Services"],
+			"tags": [
+				"Hosting",
+				"Domain",
+				"Cloud Services"
+			],
 			"featured": false,
 			"publishedAt": "2026-07-01",
 			"contributorSlug": "ogya-adyatma-putra"
@@ -1294,7 +1854,9 @@
 			"title": "GLM-5.2 Lagi Gratis!",
 			"provider": "Z.ai",
 			"status": "active",
-			"tags": ["AI Credits"],
+			"tags": [
+				"AI Credits"
+			],
 			"featured": false,
 			"publishedAt": "2026-06-19",
 			"contributorSlug": "akbar"
@@ -1304,10 +1866,32 @@
 			"title": "Free $200 Credit AI API — Posting tentang Zyloo",
 			"provider": "Zyloo",
 			"status": "active",
-			"tags": ["AI Credits", "API", "AI Tools", "Free Tier", "No Credit Card"],
+			"tags": [
+				"AI Credits",
+				"API",
+				"AI Tools",
+				"Free Tier",
+				"No Credit Card"
+			],
 			"featured": false,
 			"publishedAt": "2026-07-01",
 			"contributorSlug": "wauputr4"
+		},
+		{
+			"id": "freekithub-free-browser-tools",
+			"title": "FreeKitHub — 80 Tools Online Gratis Tanpa Upload & MCP Server",
+			"provider": "FreeKitHub",
+			"status": "active",
+			"tags": [
+				"Developer Tools",
+				"Free Tier",
+				"Gratisan",
+				"AI Tools",
+				"Productivity"
+			],
+			"featured": false,
+			"publishedAt": "2027-01-01",
+			"contributorSlug": "kithub"
 		}
 	]
 }
